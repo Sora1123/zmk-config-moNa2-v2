@@ -10,11 +10,11 @@ Use only one gesture/scroll trigger at a time.
 Right half
               Y   U   I   O   P    O+P = virtual desktops
           ;   H   J   K   L   :    L+: = window placement
-          "   N   M   ,   .   /    ; = history, : = tabs, " = Dia Spaces
+          "   N   M   ,   .   /    ,+. = volume & brightness; ; = history, : = tabs, " = Dia Spaces
 ```
 
 The colon is the physical former minus position (base position 20).
-The normal minus is still available by holding Space and pressing G.
+For minus, hold Space and press the colon position.
 The base semicolon and double quote taps remain unchanged; their holds
 have new gesture roles.
 
@@ -25,8 +25,9 @@ have new gesture roles.
 | `"` | 13 (Dia Spaces) | Double quote |
 | O+P | 8 (Virtual desktops) | Cmd+Tab on Mac / Alt+Tab on Windows |
 | L+: | 9 (Window placement) | Command on Mac / Windows key on Windows |
+| ,+. | 20 (Media) | Mute / Unmute |
 
-Both combos are available on the base and mouse layers (including Windows mode).
+All three combos are available on the base and mouse layers (including Windows mode).
 P alone still enters scroll layer 6.
 
 ## Gesture cheat sheet
@@ -38,6 +39,7 @@ P alone still enters scroll layer 6.
 | `"` | Previous Dia Space | Next Dia Space | — | — |
 | O+P | Previous virtual desktop | Next virtual desktop | — | — |
 | L+: | Left half | Right half | Next display | Fill display |
+| ,+. | Brightness down | Brightness up | Volume up | Volume down |
 
 ### Exact shortcuts sent to host
 
@@ -57,6 +59,10 @@ P alone still enters scroll layer 6.
 | Window right | Ctrl+Option+Cmd+/ | Win+Right |
 | Window up | Ctrl+Option+Cmd+Up | Win+Shift+Right |
 | Window down | Ctrl+Option+Cmd+, | Win+Up |
+| Media up | HID Consumer Volume Up (`C_VOL_UP`) | HID Consumer Volume Up (`C_VOL_UP`) |
+| Media down | HID Consumer Volume Down (`C_VOL_DN`) | HID Consumer Volume Down (`C_VOL_DN`) |
+| Media left | HID Consumer Brightness Down (`C_BRI_DN`) | HID Consumer Brightness Down (`C_BRI_DN`) |
+| Media right | HID Consumer Brightness Up (`C_BRI_UP`) | HID Consumer Brightness Up (`C_BRI_UP`) |
 | Mouse layer D | Cmd+Ctrl+D | D |
 
 Back/Forward use dedicated consumer keys in Windows mode; these are
@@ -104,8 +110,10 @@ Automatic activation uses a 300 ms idle requirement and 10 s timeout.
 
 ## Recognition
 
-The five gesture groups retain eager mode, stroke size 5, movement threshold 6,
-100 ms idle timeout and 120 ms cooldown. Cursor movement is suppressed
+The five navigation/window gesture groups retain eager mode, stroke size 5, movement threshold 6,
+100 ms idle timeout and 120 ms cooldown. The Media gesture group (layer 20) uses eager mode with
+stroke size 4, movement threshold 5, 100 ms idle timeout and 80 ms cooldown for responsive
+continuous stepping while rolling volume or brightness. Cursor movement is suppressed
 during a gesture. Windows conditional layers are evaluated before Mac
 gesture layers in the ZMK input listener, and gestures take priority over
 scroll/precision overrides. Real hardware direction and timing still require
@@ -119,6 +127,7 @@ testing (COROPIT sensor has X/Y inversion enabled).
 - [Window placement gestures](../config/gesture/gesture_L9.dtsi)
 - [Page history gestures](../config/gesture/gesture_L12.dtsi)
 - [Dia Spaces gestures](../config/gesture/gesture_L13.dtsi)
+- [Media gestures (volume & brightness)](../config/gesture/gesture_L20.dtsi)
 - [Input listener and layer listeners](../boards/shields/mona2/mona2.dtsi)
 - [Auto-mouse configuration](../boards/shields/mona2/mona2_r.overlay)
 - [ZMK keycodes](https://v0-3-branch.zmk.dev/docs/keymaps/list-of-keycodes)
@@ -126,7 +135,7 @@ testing (COROPIT sensor has X/Y inversion enabled).
 
 ## Firmware smoke-test checklist
 
-- Boot in Mac mode; verify Ctrl/Option/Cmd order, colon and Space+G minus.
+- Boot in Mac mode; verify Ctrl/Option/Cmd order, colon and Space + the colon position for minus.
 - Check every arrow in the gesture table; verify the unused directions do nothing.
 - Verify ordinary cursor, mouse clicks, scrolling, precision, and D lookup.
 - Toggle Windows mode with LANG2+A; repeat and verify Ctrl on the Command position.

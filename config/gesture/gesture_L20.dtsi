@@ -1,0 +1,31 @@
+/ {
+    zip_mouse_gesture_l20: zip_mouse_gesture_l20 {
+        compatible = "zmk,input-processor-mouse-gesture";
+        #input-processor-cells = <0>;
+        enable-eager-mode;
+        stroke-size = <4>;
+        movement-threshold = <5>;
+        idle-timeout-ms = <100>;
+        gesture-cooldown-ms = <80>;
+
+        volume_up { pattern = <GESTURE_UP>; bindings = <&kp C_VOL_UP>; };
+        volume_down { pattern = <GESTURE_DOWN>; bindings = <&kp C_VOL_DN>; };
+        brightness_down { pattern = <GESTURE_LEFT>; bindings = <&kp C_BRI_DN>; };
+        brightness_up { pattern = <GESTURE_RIGHT>; bindings = <&kp C_BRI_UP>; };
+    };
+
+    zip_mouse_gesture_l20_win: zip_mouse_gesture_l20_win {
+        compatible = "zmk,input-processor-mouse-gesture";
+        #input-processor-cells = <0>;
+        enable-eager-mode;
+        stroke-size = <4>;
+        movement-threshold = <5>;
+        idle-timeout-ms = <100>;
+        gesture-cooldown-ms = <80>;
+
+        volume_up { pattern = <GESTURE_UP>; bindings = <&kp C_VOL_UP>; };
+        volume_down { pattern = <GESTURE_DOWN>; bindings = <&kp C_VOL_DN>; };
+        brightness_down { pattern = <GESTURE_LEFT>; bindings = <&kp C_BRI_DN>; };
+        brightness_up { pattern = <GESTURE_RIGHT>; bindings = <&kp C_BRI_UP>; };
+    };
+};

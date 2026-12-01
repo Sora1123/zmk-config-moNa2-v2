@@ -119,6 +119,11 @@
             input-processors = <&zip_mouse_gesture_l13_win &zip_xy_scaler 0 1>;
         };
 
+        gest_win_on_l20 {
+            layers = <21>;
+            input-processors = <&zip_mouse_gesture_l20_win &zip_xy_scaler 0 1>;
+        };
+
         gest_on_l7 {
             layers = <7>;
             input-processors = <&zip_mouse_gesture &zip_xy_scaler 0 1>;
@@ -142,6 +147,11 @@
         gest_on_l13 {
             layers = <13>;
             input-processors = <&zip_mouse_gesture_l13 &zip_xy_scaler 0 1>;
+        };
+
+        gest_on_l20 {
+            layers = <20>;
+            input-processors = <&zip_mouse_gesture_l20 &zip_xy_scaler 0 1>;
         };
 
         dpi_low_on_l2 {
@@ -184,6 +194,11 @@
 
         gesture_on_l13 {
             layers = <13>;
+            bindings = <&mouse_gesture_on &mouse_gesture_off>;
+        };
+
+        gesture_on_l20 {
+            layers = <20>;
             bindings = <&mouse_gesture_on &mouse_gesture_off>;
         };
     };

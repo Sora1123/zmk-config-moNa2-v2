@@ -7,6 +7,7 @@
 #include "gesture/gesture_L9.dtsi"
 #include "gesture/gesture_L12.dtsi"
 #include "gesture/gesture_L13.dtsi"
+#include "gesture/gesture_L20.dtsi"
 
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 100
 #define MOUSE 5
@@ -20,6 +21,8 @@
 #define WINDOWS_HISTORY 17
 #define WINDOWS_DIA 18
 #define WINDOWS_MOUSE 19
+#define GESTURE_MEDIA 20
+#define WINDOWS_MEDIA 21
 
 &mt {
     flavor = "balanced";
@@ -70,6 +73,11 @@
             if-layers = <MOUSE WINDOWS_MODE>;
             then-layer = <WINDOWS_MOUSE>;
         };
+
+        windows_media {
+            if-layers = <GESTURE_MEDIA WINDOWS_MODE>;
+            then-layer = <WINDOWS_MEDIA>;
+        };
     };
 
     combos {
@@ -90,6 +98,12 @@
         Gesture_L9 {
             bindings = <&lt 9 LEFT_WIN>;
             key-positions = <19 20>;
+            layers = <0 MOUSE WINDOWS_MODE WINDOWS_MOUSE>;
+        };
+
+        Gesture_Media {
+            bindings = <&lt GESTURE_MEDIA C_MUTE>;
+            key-positions = <30 31>;
             layers = <0 MOUSE WINDOWS_MODE WINDOWS_MOUSE>;
         };
 
@@ -195,10 +209,10 @@
 
         layer_2 {
             bindings = <
-&trans  &kp N7  &kp N8  &kp N9  &kp PLUS                                 &trans  &kp F7  &kp F8  &kp F9  &kp F12
-&trans  &kp N4  &kp N5  &kp N6  &kp MINUS                     &kp ASTRK  &trans  &kp F4  &kp F5  &kp F6  &kp F11
-&kp N0  &kp N1  &kp N2  &kp N3  &kp EQUAL  &kp KP_MULTIPLY    &kp SLASH  &trans  &kp F1  &kp F2  &kp F3  &kp F10
-&trans  &trans  &trans  &trans  &trans     &trans             &trans     &trans                          &trans
+&trans  &kp F7  &kp F8  &kp F9  &kp F12                       &kp KP_MULTIPLY  &kp N7  &kp N8  &kp N9  &kp PLUS
+&trans  &kp F4  &kp F5  &kp F6  &kp F11            &kp ASTRK  &trans           &kp N4  &kp N5  &kp N6  &kp MINUS
+&trans  &kp F1  &kp F2  &kp F3  &kp F10  &trans    &kp SLASH  &kp N0           &kp N1  &kp N2  &kp N3  &kp EQUAL
+&trans  &trans  &trans  &trans  &trans   &trans    &trans     &trans                                  &trans
             >;
 
             sensor-bindings = <&scroll_up_down>;
@@ -364,6 +378,24 @@
             bindings = <
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &kp D  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+
+        gesture_media {
+            bindings = <
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+
+        windows_media {
+            bindings = <
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
