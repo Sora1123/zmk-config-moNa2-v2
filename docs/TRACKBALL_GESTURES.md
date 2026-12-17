@@ -117,7 +117,7 @@ continuous stepping while rolling volume or brightness. Cursor movement is suppr
 during a gesture. Windows conditional layers are evaluated before Mac
 gesture layers in the ZMK input listener, and gestures take priority over
 scroll/precision overrides. Real hardware direction and timing still require
-testing (COROPIT sensor has X/Y inversion enabled).
+testing (COROPIT sensor has X inversion enabled).
 
 ## Source files
 
