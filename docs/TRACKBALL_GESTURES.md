@@ -24,7 +24,7 @@ have new gesture roles.
 | `:` | 7 (Tabs) | Colon |
 | `"` | 13 (Dia Spaces) | Double quote |
 | O+P | 8 (Virtual desktops) | Cmd+Tab on Mac / Alt+Tab on Windows |
-| L+: | 9 (Window placement) | Command on Mac / Windows key on Windows |
+| L+: | 9 (Window placement) | Maximize / Fill display (Ctrl+Option+Cmd+, on Mac / Win+Up on Windows) |
 | ,+. | 20 (Media) | Mute / Unmute |
 
 All three combos are available on the base and mouse layers (including Windows mode).
@@ -38,7 +38,7 @@ P alone still enters scroll layer 6.
 | `:` | Previous tab | Next tab | New tab | Close tab |
 | `"` | Previous Dia Space | Next Dia Space | — | — |
 | O+P | Previous virtual desktop | Next virtual desktop | — | — |
-| L+: | Left half | Right half | Next display | Fill display |
+| L+: | Left half | Right half | Next display | — |
 | ,+. | Brightness down | Brightness up | Volume up | Volume down |
 
 ### Exact shortcuts sent to host
@@ -58,7 +58,7 @@ P alone still enters scroll layer 6.
 | Window left | Ctrl+Option+Cmd+. | Win+Left |
 | Window right | Ctrl+Option+Cmd+/ | Win+Right |
 | Window up | Ctrl+Option+Cmd+Up | Win+Shift+Right |
-| Window down | Ctrl+Option+Cmd+, | Win+Up |
+| Window tap (L+:) | Ctrl+Option+Cmd+, | Win+Up |
 | Media up | HID Consumer Volume Up (`C_VOL_UP`) | HID Consumer Volume Up (`C_VOL_UP`) |
 | Media down | HID Consumer Volume Down (`C_VOL_DN`) | HID Consumer Volume Down (`C_VOL_DN`) |
 | Media left | HID Consumer Brightness Down (`C_BRI_DN`) | HID Consumer Brightness Down (`C_BRI_DN`) |
@@ -138,6 +138,6 @@ testing (COROPIT sensor has X inversion enabled).
 - Boot in Mac mode; verify Ctrl/Option/Cmd order, colon and Space + the colon position for minus.
 - Check every arrow in the gesture table; verify the unused directions do nothing.
 - Verify ordinary cursor, mouse clicks, scrolling, precision, and D lookup.
-- Toggle Windows mode with LANG2+A; repeat and verify Ctrl on the Command position.
+- Toggle Windows mode with Ctrl+Option+Cmd (Connect layer) + A; repeat and verify Ctrl on the Command position.
 - Test Windows history consumer keys and Dia's configured shortcut.
 - Toggle back; ensure Mac gestures and dictionary return.

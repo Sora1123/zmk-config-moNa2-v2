@@ -11,7 +11,6 @@
         left_half { pattern = <GESTURE_LEFT>; bindings = <&kp LC(LA(LG(DOT)))>; };
         right_half { pattern = <GESTURE_RIGHT>; bindings = <&kp LC(LA(LG(SLASH)))>; };
         next_display { pattern = <GESTURE_UP>; bindings = <&kp LC(LA(LG(UP)))>; };
-        fill_display { pattern = <GESTURE_DOWN>; bindings = <&kp LC(LA(LG(COMMA)))>; };
     };
 
     zip_mouse_gesture_l9_win: zip_mouse_gesture_l9_win {
@@ -26,6 +25,5 @@
         left_half { pattern = <GESTURE_LEFT>; bindings = <&kp LG(LEFT)>; };
         right_half { pattern = <GESTURE_RIGHT>; bindings = <&kp LG(RIGHT)>; };
         next_display { pattern = <GESTURE_UP>; bindings = <&kp LG(LS(RIGHT))>; };
-        fill_display { pattern = <GESTURE_DOWN>; bindings = <&kp LG(UP)>; };
     };
 };

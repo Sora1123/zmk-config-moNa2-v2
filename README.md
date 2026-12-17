@@ -56,7 +56,7 @@ The adjacent `;` key still taps semicolon. Hold Space + the `;` or
 | Right | Command | Ctrl |
 | Shift | Shift | Shift |
 
-Hold `LANG2` and tap `A` to toggle Windows mode; repeat to return to Mac.
+Hold `Ctrl + Option + Cmd` (Connect layer) and tap `A` to toggle Windows mode; repeat to return to Mac.
 This is independent of Bluetooth profiles and resets to Mac on firmware reboot.
 
 ## Trackball gestures
@@ -71,7 +71,9 @@ Hold one trigger for about 200 ms, roll the trackball, then release.
 | `:` (former `-`) | Previous tab | Next tab | New tab | Close tab |
 | `"` | Previous Dia Space | Next Dia Space | — | — |
 | `O` + `P` | Previous desktop | Next desktop | — | — |
-| `L` + `:` | Left half | Right half | Next display | Fill display |
+| `L` + `:` | Left half | Right half | Next display | — |
+
+Tapping `L` + `:` maximizes/fills the window.
 
 When mouse layer 5 is active (hold Tab/Esc or move the ball normally),
 press **D** for macOS Look Up (Cmd+Ctrl+D). On Windows it remains D.
@@ -79,7 +81,7 @@ press **D** for macOS Look Up (Cmd+Ctrl+D). On Windows it remains D.
 Normal mouse clicks (J/K/L), mouse buttons 4/5 (M/period), P scrolling,
 LANG1 alternate scrolling and Space precision mode are retained.
 
-## Navigation (hold LANG1)
+## Navigation (hold Return or LANG1)
 
 | Navigation-layer action | macOS/default | Windows mode |
 | --- | --- | --- |
