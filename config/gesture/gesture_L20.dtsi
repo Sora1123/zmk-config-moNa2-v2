@@ -3,6 +3,7 @@
         compatible = "zmk,input-processor-mouse-gesture";
         #input-processor-cells = <0>;
         enable-eager-mode;
+        always-active;
         stroke-size = <4>;
         movement-threshold = <5>;
         idle-timeout-ms = <100>;
@@ -18,6 +19,7 @@
         compatible = "zmk,input-processor-mouse-gesture";
         #input-processor-cells = <0>;
         enable-eager-mode;
+        always-active;
         stroke-size = <4>;
         movement-threshold = <5>;
         idle-timeout-ms = <100>;

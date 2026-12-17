@@ -72,6 +72,7 @@ Hold one trigger for about 200 ms, roll the trackball, then release.
 | `"` | Previous Dia Space | Next Dia Space | — | — |
 | `O` + `P` | Previous desktop | Next desktop | — | — |
 | `L` + `:` | Left half | Right half | Next display | — |
+| `.` + `/` | Brightness down | Brightness up | Volume up | Volume down |
 
 Tapping `L` + `:` maximizes/fills the window.
 

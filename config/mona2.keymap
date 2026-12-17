@@ -117,7 +117,7 @@
 
         Gesture_Media {
             bindings = <&lt GESTURE_MEDIA C_MUTE>;
-            key-positions = <30 31>;
+            key-positions = <31 32>;
             layers = <0 MOUSE WINDOWS_MODE WINDOWS_MOUSE>;
         };
 

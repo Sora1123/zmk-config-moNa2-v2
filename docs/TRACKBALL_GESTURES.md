@@ -10,7 +10,7 @@ Use only one gesture/scroll trigger at a time.
 Right half
               Y   U   I   O   P    O+P = virtual desktops
           ;   H   J   K   L   :    L+: = window placement
-          "   N   M   ,   .   /    ,+. = volume & brightness; ; = history, : = tabs, " = Dia Spaces
+          "   N   M   ,   .   /    .+/ = volume & brightness; ; = history, : = tabs, " = Dia Spaces
 ```
 
 The colon is the physical former minus position (base position 20).
@@ -25,7 +25,7 @@ have new gesture roles.
 | `"` | 13 (Dia Spaces) | Double quote |
 | O+P | 8 (Virtual desktops) | Cmd+Tab on Mac / Alt+Tab on Windows |
 | L+: | 9 (Window placement) | Maximize / Fill display (Ctrl+Option+Cmd+, on Mac / Win+Up on Windows) |
-| ,+. | 20 (Media) | Mute / Unmute |
+| .+/ | 20 (Media) | Mute / Unmute |
 
 All three combos are available on the base and mouse layers (including Windows mode).
 P alone still enters scroll layer 6.
@@ -39,7 +39,7 @@ P alone still enters scroll layer 6.
 | `"` | Previous Dia Space | Next Dia Space | — | — |
 | O+P | Previous virtual desktop | Next virtual desktop | — | — |
 | L+: | Left half | Right half | Next display | — |
-| ,+. | Brightness down | Brightness up | Volume up | Volume down |
+| .+/ | Brightness down | Brightness up | Volume up | Volume down |
 
 ### Exact shortcuts sent to host
 
