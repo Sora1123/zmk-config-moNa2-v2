@@ -44,10 +44,12 @@ mona2_r.overlay
 ## macOS-first keyboard layout
 
 The default modifier order (left to right) is **Ctrl, Option, Command**,
-matching a MacBook. The rightmost home-row key formerly labeled `-`
-now taps `:`; the ordinary minus remains on **hold Space + G**.
-The adjacent `;` key still taps semicolon. Hold Space + the `;` or
-`"` position to type `*` or `/` without Alt-code macros.
+matching a MacBook. The rightmost home-row key (right of `L`) taps `;`
+(`:` when shifted); the ordinary minus remains on **hold Space + `;`**.
+The key left of `H` taps `'` (`"` when shifted), and the key left of
+`N` taps `` ` `` (`~` when shifted). Hold Space + the `'` or `` ` ``
+position to type `*` or `/` without Alt-code macros, and hold `Shift`
+(`Z` or `/`) + `Space` to tap `Tab`.
 
 | Physical modifier position | macOS (default) | Windows mode |
 | --- | --- | --- |
@@ -67,19 +69,19 @@ Hold one trigger for about 200 ms, roll the trackball, then release.
 
 | Hold | Left | Right | Up | Down |
 | --- | --- | --- | --- | --- |
-| `;` | Back page | Forward page | — | — |
-| `:` (former `-`) | Previous tab | Next tab | New tab | Close tab |
-| `"` | Previous Dia Space | Next Dia Space | — | — |
+| `'` | Back page | Forward page | — | — |
+| `;` | Previous tab | Next tab | New tab | Close tab |
+| `K` + `L` | Previous Dia Space | Next Dia Space | — | — |
 | `O` + `P` | Previous desktop | Next desktop | — | — |
-| `L` + `:` | Left half | Right half | Next display | — |
+| `L` + `;` | Left half | Right half | Next display | — |
 | `.` + `/` | Brightness down | Brightness up | Volume up | Volume down |
 
-Tapping `L` + `:` maximizes/fills the window.
+Tapping `L` + `;` maximizes/fills the window.
 
 When mouse layer 5 is active (hold Tab/Esc or move the ball normally),
 press **D** for macOS Look Up (Cmd+Ctrl+D). On Windows it remains D.
 
-Normal mouse clicks (J/K/L), mouse buttons 4/5 (M/period), P scrolling,
+Normal mouse clicks (J/K/L), mouse buttons 4/5 (M/period), `J + K` scrolling,
 LANG1 alternate scrolling and Space precision mode are retained.
 
 ## Navigation (hold Return or LANG1)

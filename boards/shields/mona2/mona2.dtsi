@@ -170,35 +170,40 @@
     layer_listeners {
         compatible = "zmk,layer-listeners";
 
-        // Layer 7 に入ったらジェスチャーON、抜けたらOFF
+        // Layer 7-20, 6 を抜けたら Auto Mouse Layer (layer 5) を確実に終了
         gesture_on_l7 {
             layers = <7>;
-            bindings = <&mouse_gesture_on &mouse_gesture_off>;
+            bindings = <&none &exit_AML>;
         };
 
         gesture_on_l8 {
             layers = <8>;
-            bindings = <&mouse_gesture_on &mouse_gesture_off>;
+            bindings = <&none &exit_AML>;
         };
 
         gesture_on_l9 {
             layers = <9>;
-            bindings = <&mouse_gesture_on &mouse_gesture_off>;
+            bindings = <&none &exit_AML>;
         };
 
         gesture_on_l12 {
             layers = <12>;
-            bindings = <&mouse_gesture_on &mouse_gesture_off>;
+            bindings = <&none &exit_AML>;
         };
 
         gesture_on_l13 {
             layers = <13>;
-            bindings = <&mouse_gesture_on &mouse_gesture_off>;
+            bindings = <&none &exit_AML>;
         };
 
         gesture_on_l20 {
             layers = <20>;
-            bindings = <&mouse_gesture_on &mouse_gesture_off>;
+            bindings = <&none &exit_AML>;
+        };
+
+        scroll_exit_l6 {
+            layers = <6>;
+            bindings = <&none &exit_AML>;
         };
     };
 

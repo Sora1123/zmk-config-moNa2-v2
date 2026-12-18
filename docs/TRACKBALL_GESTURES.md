@@ -3,42 +3,41 @@
 ## Activation keys
 
 Hold the indicated key(s) for about 200 ms, roll in the desired direction,
-then release. For two-key combos, press both within 50 ms and hold both.
+then release. For two-key combos, press both within 40 ms (after 150 ms typing idle) and hold both.
 Use only one gesture/scroll trigger at a time.
 
 ```text
 Right half
               Y   U   I   O   P    O+P = virtual desktops
-          ;   H   J   K   L   :    L+: = window placement
-          "   N   M   ,   .   /    .+/ = volume & brightness; ; = history, : = tabs, " = Dia Spaces
+          '   H   J   K   L   ;    J+K = scroll, K+L = Dia Spaces, L+; = window placement
+          `   N   M   ,   .   /    .+/ = volume & brightness; ' = history, ; = tabs
 ```
 
-The colon is the physical former minus position (base position 20).
-For minus, hold Space and press the colon position.
-The base semicolon and double quote taps remain unchanged; their holds
-have new gesture roles.
+The semicolon (right of `L`) is the physical former minus position (base position 20);
+for minus, hold Space/Backspace and press `;`.
+The key left of `H` taps `'` (`"` when shifted) and holds for History; the key left of `N` taps `` ` `` (`~` when shifted).
 
 | Hold | Layer | Short tap |
 | --- | --- | --- |
-| `;` | 12 (History) | Semicolon |
-| `:` | 7 (Tabs) | Colon |
-| `"` | 13 (Dia Spaces) | Double quote |
+| `'` | 12 (History) | Apostrophe / Double quote |
+| `;` | 7 (Tabs) | Semicolon / Colon |
+| K+L | 13 (Dia Spaces) | — |
 | O+P | 8 (Virtual desktops) | Cmd+Tab on Mac / Alt+Tab on Windows |
-| L+: | 9 (Window placement) | Maximize / Fill display (Ctrl+Option+Cmd+, on Mac / Win+Up on Windows) |
+| L+; | 9 (Window placement) | Maximize / Fill display (Ctrl+Option+Cmd+, on Mac / Win+Up on Windows) |
 | .+/ | 20 (Media) | Mute / Unmute |
+| J+K | 6 (Scroll) | — |
 
-All three combos are available on the base and mouse layers (including Windows mode).
-P alone still enters scroll layer 6.
+All combos are available on the base and mouse layers (including Windows mode).
 
 ## Gesture cheat sheet
 
 | Hold | Left | Right | Up | Down |
 | --- | --- | --- | --- | --- |
-| `;` | Back page | Forward page | — | — |
-| `:` | Previous tab | Next tab | New tab | Close tab |
-| `"` | Previous Dia Space | Next Dia Space | — | — |
+| `'` | Back page | Forward page | — | — |
+| `;` | Previous tab | Next tab | New tab | Close tab |
+| K+L | Previous Dia Space | Next Dia Space | — | — |
 | O+P | Previous virtual desktop | Next virtual desktop | — | — |
-| L+: | Left half | Right half | Next display | — |
+| L+; | Left half | Right half | Next display | — |
 | .+/ | Brightness down | Brightness up | Volume up | Volume down |
 
 ### Exact shortcuts sent to host
@@ -89,7 +88,7 @@ Keyboard > Keyboard Shortcuts > Mission Control.
 | --- | --- |
 | Move trackball | Normal pointer; automatically activates layer 5 after idle |
 | Hold Tab or Esc | Manually activate mouse layer 5 |
-| Hold P | Scroll (layer 6) |
+| Hold J+K | Scroll (layer 6) |
 | Hold LANG1 | Alternate scrolling (layer 3) |
 | Hold Space | Precision pointer (layer 2, 1/3 sensitivity) |
 
@@ -106,13 +105,13 @@ Hover over or select a word before pressing D. In automatic mouse mode,
 D is excluded from the position-based exit list, as are the existing
 mouse buttons. Tap Z or another non-excluded key to exit before ordinary
 typing; holding Tab/Esc is a way to deliberately enter mouse mode.
-Automatic activation uses a 300 ms idle requirement and 10 s timeout.
+Automatic activation uses a 400 ms idle requirement and 10 s timeout, and exiting any gesture or scroll layer clears auto-mouse mode.
 
 ## Recognition
 
-The five navigation/window gesture groups retain eager mode, stroke size 5, movement threshold 6,
-100 ms idle timeout and 120 ms cooldown. The Media gesture group (layer 20) uses eager mode with
-stroke size 4, movement threshold 5, 100 ms idle timeout and 80 ms cooldown for responsive
+The five navigation/window gesture groups use eager mode, stroke size 15, movement threshold 6,
+100 ms idle timeout and 500 ms cooldown. The Media gesture group (layer 20) uses eager mode with
+stroke size 10, movement threshold 5, 100 ms idle timeout and 180 ms cooldown for responsive
 continuous stepping while rolling volume or brightness. Cursor movement is suppressed
 during a gesture. Windows conditional layers are evaluated before Mac
 gesture layers in the ZMK input listener, and gestures take priority over

@@ -1,10 +1,10 @@
 &zip_mouse_gesture {
     enable-eager-mode;
     always-active;
-    stroke-size = <5>;
+    stroke-size = <15>;
     movement-threshold = <6>;
     idle-timeout-ms = <100>;
-    gesture-cooldown-ms = <120>;
+    gesture-cooldown-ms = <500>;
 
     prev_tab { pattern = <GESTURE_LEFT>; bindings = <&kp LC(LS(TAB))>; };
     next_tab { pattern = <GESTURE_RIGHT>; bindings = <&kp LC(TAB)>; };
@@ -18,10 +18,10 @@
         #input-processor-cells = <0>;
         enable-eager-mode;
         always-active;
-        stroke-size = <5>;
+        stroke-size = <15>;
         movement-threshold = <6>;
         idle-timeout-ms = <100>;
-        gesture-cooldown-ms = <120>;
+        gesture-cooldown-ms = <500>;
 
         prev_tab { pattern = <GESTURE_LEFT>; bindings = <&kp LC(LS(TAB))>; };
         next_tab { pattern = <GESTURE_RIGHT>; bindings = <&kp LC(TAB)>; };

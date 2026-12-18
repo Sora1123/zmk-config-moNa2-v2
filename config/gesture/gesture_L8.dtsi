@@ -4,10 +4,10 @@
         #input-processor-cells = <0>;
         enable-eager-mode;
         always-active;
-        stroke-size = <5>;
+        stroke-size = <15>;
         movement-threshold = <6>;
         idle-timeout-ms = <100>;
-        gesture-cooldown-ms = <120>;
+        gesture-cooldown-ms = <500>;
 
         prev_desktop { pattern = <GESTURE_LEFT>; bindings = <&kp LC(LEFT)>; };
         next_desktop { pattern = <GESTURE_RIGHT>; bindings = <&kp LC(RIGHT)>; };
@@ -18,10 +18,10 @@
         #input-processor-cells = <0>;
         enable-eager-mode;
         always-active;
-        stroke-size = <5>;
+        stroke-size = <15>;
         movement-threshold = <6>;
         idle-timeout-ms = <100>;
-        gesture-cooldown-ms = <120>;
+        gesture-cooldown-ms = <500>;
 
         prev_desktop { pattern = <GESTURE_LEFT>; bindings = <&kp LG(LC(LEFT))>; };
         next_desktop { pattern = <GESTURE_RIGHT>; bindings = <&kp LG(LC(RIGHT))>; };

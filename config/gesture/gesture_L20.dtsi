@@ -4,10 +4,10 @@
         #input-processor-cells = <0>;
         enable-eager-mode;
         always-active;
-        stroke-size = <4>;
+        stroke-size = <10>;
         movement-threshold = <5>;
         idle-timeout-ms = <100>;
-        gesture-cooldown-ms = <80>;
+        gesture-cooldown-ms = <180>;
 
         volume_up { pattern = <GESTURE_UP>; bindings = <&kp C_VOL_UP>; };
         volume_down { pattern = <GESTURE_DOWN>; bindings = <&kp C_VOL_DN>; };
@@ -20,10 +20,10 @@
         #input-processor-cells = <0>;
         enable-eager-mode;
         always-active;
-        stroke-size = <4>;
+        stroke-size = <10>;
         movement-threshold = <5>;
         idle-timeout-ms = <100>;
-        gesture-cooldown-ms = <80>;
+        gesture-cooldown-ms = <180>;
 
         volume_up { pattern = <GESTURE_UP>; bindings = <&kp C_VOL_UP>; };
         volume_down { pattern = <GESTURE_DOWN>; bindings = <&kp C_VOL_DN>; };
