@@ -1,4 +1,17 @@
 / {
+    macros {
+        mac_show_desktop: mac_show_desktop {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <20>;
+            bindings =
+                <&macro_press &kp LGUI>,
+                <&macro_tap &kp C_AC_DESKTOP_SHOW_ALL_WINDOWS>,
+                <&macro_release &kp LGUI>;
+        };
+    };
+
     zip_mouse_gesture_l9: zip_mouse_gesture_l9 {
         compatible = "zmk,input-processor-mouse-gesture";
         #input-processor-cells = <0>;
@@ -11,7 +24,8 @@
 
         left_half { pattern = <GESTURE_LEFT>; bindings = <&kp LC(LA(LG(DOT)))>; };
         right_half { pattern = <GESTURE_RIGHT>; bindings = <&kp LC(LA(LG(SLASH)))>; };
-        next_display { pattern = <GESTURE_UP>; bindings = <&kp LC(LA(LG(UP)))>; };
+        mission_control { pattern = <GESTURE_UP>; bindings = <&kp C_AC_DESKTOP_SHOW_ALL_WINDOWS>; };
+        show_desktop { pattern = <GESTURE_DOWN>; bindings = <&mac_show_desktop>; };
     };
 
     zip_mouse_gesture_l9_win: zip_mouse_gesture_l9_win {
@@ -26,6 +40,7 @@
 
         left_half { pattern = <GESTURE_LEFT>; bindings = <&kp LG(LEFT)>; };
         right_half { pattern = <GESTURE_RIGHT>; bindings = <&kp LG(RIGHT)>; };
-        next_display { pattern = <GESTURE_UP>; bindings = <&kp LG(LS(RIGHT))>; };
+        task_view { pattern = <GESTURE_UP>; bindings = <&kp LG(TAB)>; };
+        show_desktop { pattern = <GESTURE_DOWN>; bindings = <&kp LG(D)>; };
     };
 };

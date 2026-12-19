@@ -37,7 +37,7 @@ All combos are available on the base and mouse layers (including Windows mode).
 | `;` | Previous tab | Next tab | New tab | Close tab |
 | K+L | Previous Dia Space | Next Dia Space | — | — |
 | O+P | Previous virtual desktop | Next virtual desktop | — | — |
-| L+; | Left half | Right half | Next display | — |
+| L+; | Left half | Right half | Mission Control | Show Desktop |
 | .+/ | Brightness down | Brightness up | Volume up | Volume down |
 
 ### Exact shortcuts sent to host
@@ -56,8 +56,9 @@ All combos are available on the base and mouse layers (including Windows mode).
 | Desktop right | Ctrl+Right | Win+Ctrl+Right |
 | Window left | Ctrl+Option+Cmd+. | Win+Left |
 | Window right | Ctrl+Option+Cmd+/ | Win+Right |
-| Window up | Ctrl+Option+Cmd+Up | Win+Shift+Right |
-| Window tap (L+:) | Ctrl+Option+Cmd+, | Win+Up |
+| Window up | Mission Control (`C_AC_DESKTOP_SHOW_ALL_WINDOWS`) | Win+Tab (Task View) |
+| Window down | Cmd+Mission Control (`LGUI` + `C_AC_DESKTOP_SHOW_ALL_WINDOWS`) | Win+D (Show Desktop) |
+| Window tap (L+;) | Ctrl+Option+Cmd+, | Win+Up |
 | Media up | HID Consumer Volume Up (`C_VOL_UP`) | HID Consumer Volume Up (`C_VOL_UP`) |
 | Media down | HID Consumer Volume Down (`C_VOL_DN`) | HID Consumer Volume Down (`C_VOL_DN`) |
 | Media left | HID Consumer Brightness Down (`C_BRI_DN`) | HID Consumer Brightness Down (`C_BRI_DN`) |
@@ -71,12 +72,12 @@ does not confirm Mac support for the consumer Back/Forward usages.
 The other requested actions have no universally supported dedicated
 single HID key for the exact behavior, so they use shortcuts.
 
-Mac window placement/display gestures send the custom shortcuts configured
-in your window manager. Fill display means fill the available display
+Mac window placement gestures (left/right/tap) send the custom shortcuts configured
+in your window manager, while up/down use macOS native Mission Control and
+Cmd+Mission Control (Show Desktop). Fill display means fill the available display
 without entering macOS native full-screen (a separate Space).
-Windows uses native Snap, maximize and move-to-right-monitor shortcuts;
-the equivalent fill behavior is ordinary maximize, and the monitor action
-moves to the right monitor (not a guaranteed arbitrary-display cycle).
+Windows uses native Snap, maximize, Task View, and Show Desktop shortcuts;
+the equivalent fill behavior is ordinary maximize.
 Dia Spaces are application-specific: on Windows, assign the listed
 Ctrl+Alt+Left/Right shortcuts in Dia Settings > Shortcuts if needed.
 The Mac virtual desktop shortcuts must be enabled in System Settings >
