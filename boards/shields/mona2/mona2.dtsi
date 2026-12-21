@@ -162,7 +162,8 @@
         scroll_on_l6 {
             layers = <6>;
             input-processors = <&zip_xy_scaler 1 20
-                            &zip_xy_to_scroll_mapper>;
+                            &zip_xy_to_scroll_mapper
+                            &zip_scroll_transform INPUT_TRANSFORM_X_INVERT>;
         };
 
     };
