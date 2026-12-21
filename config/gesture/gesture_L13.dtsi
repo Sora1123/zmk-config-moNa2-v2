@@ -11,6 +11,8 @@
 
         prev_space { pattern = <GESTURE_LEFT>; bindings = <&kp LA(LG(LEFT))>; };
         next_space { pattern = <GESTURE_RIGHT>; bindings = <&kp LA(LG(RIGHT))>; };
+        prev_tab { pattern = <GESTURE_UP>; bindings = <&kp LS(LG(LEFT_BRACKET))>; };
+        next_tab { pattern = <GESTURE_DOWN>; bindings = <&kp LS(LG(RIGHT_BRACKET))>; };
     };
 
     zip_mouse_gesture_l13_win: zip_mouse_gesture_l13_win {
@@ -25,5 +27,7 @@
 
         prev_space { pattern = <GESTURE_LEFT>; bindings = <&kp LA(LC(LEFT))>; };
         next_space { pattern = <GESTURE_RIGHT>; bindings = <&kp LA(LC(RIGHT))>; };
+        prev_tab { pattern = <GESTURE_UP>; bindings = <&kp LC(PAGE_UP)>; };
+        next_tab { pattern = <GESTURE_DOWN>; bindings = <&kp LC(PAGE_DOWN)>; };
     };
 };

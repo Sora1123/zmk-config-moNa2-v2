@@ -141,7 +141,7 @@
         };
 
         Gesture_Dia {
-            bindings = <&mo GESTURE_DIA>;
+            bindings = <&lt GESTURE_DIA LC(TAB)>;
             key-positions = <18 19>;
             timeout-ms = <40>;
             require-prior-idle-ms = <150>;

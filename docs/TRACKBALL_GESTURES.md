@@ -21,7 +21,7 @@ The key left of `H` taps `'` (`"` when shifted) and holds for History; the key l
 | --- | --- | --- |
 | `'` | 12 (History) | Apostrophe / Double quote |
 | `;` | 7 (Tabs) | Semicolon / Colon |
-| K+L | 13 (Dia Spaces) | — |
+| K+L | 13 (Dia Spaces & tabs) | Ctrl+Tab |
 | O+P | 8 (Virtual desktops) | Cmd+Tab on Mac / Alt+Tab on Windows |
 | L+; | 9 (Window placement) | Maximize / Fill display (Ctrl+Option+Cmd+, on Mac / Win+Up on Windows) |
 | .+/ | 20 (Media) | Mute / Unmute |
@@ -35,7 +35,7 @@ All combos are available on the base and mouse layers (including Windows mode).
 | --- | --- | --- | --- | --- |
 | `'` | Back page | Forward page | — | — |
 | `;` | Previous tab | Next tab | New tab | Close tab |
-| K+L | Previous Dia Space | Next Dia Space | — | — |
+| K+L | Previous Dia Space | Next Dia Space | Previous tab | Next tab |
 | O+P | Previous virtual desktop | Next virtual desktop | — | — |
 | L+; | Left half | Right half | Mission Control | Show Desktop |
 | .+/ | Brightness down | Brightness up | Volume up | Volume down |
@@ -52,6 +52,9 @@ All combos are available on the base and mouse layers (including Windows mode).
 | Tabs down | Cmd+W | Ctrl+W |
 | Dia left | Option+Cmd+Left | Alt+Ctrl+Left |
 | Dia right | Option+Cmd+Right | Alt+Ctrl+Right |
+| Dia up | Shift+Cmd+[ | Ctrl+Page Up |
+| Dia down | Shift+Cmd+] | Ctrl+Page Down |
+| Dia tap (K+L) | Ctrl+Tab | Ctrl+Tab |
 | Desktop left | Ctrl+Left | Win+Ctrl+Left |
 | Desktop right | Ctrl+Right | Win+Ctrl+Right |
 | Window left | Ctrl+Option+Cmd+. | Win+Left |

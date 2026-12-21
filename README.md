@@ -71,12 +71,12 @@ Hold one trigger for about 200 ms, roll the trackball, then release.
 | --- | --- | --- | --- | --- |
 | `'` | Back page | Forward page | — | — |
 | `;` | Previous tab | Next tab | New tab | Close tab |
-| `K` + `L` | Previous Dia Space | Next Dia Space | — | — |
+| `K` + `L` | Previous Dia Space | Next Dia Space | Previous tab | Next tab |
 | `O` + `P` | Previous desktop | Next desktop | — | — |
 | `L` + `;` | Left half | Right half | Mission Control | Show Desktop |
 | `.` + `/` | Brightness down | Brightness up | Volume up | Volume down |
 
-Tapping `L` + `;` maximizes/fills the window.
+Tapping `K` + `L` sends `Ctrl + Tab` (recent tab), and tapping `L` + `;` maximizes/fills the window.
 
 When mouse layer 5 is active (hold Tab/Esc or move the ball normally),
 press **D** for macOS Look Up (Cmd+Ctrl+D). On Windows it remains D.
