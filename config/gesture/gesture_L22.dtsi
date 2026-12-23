@@ -1,0 +1,29 @@
+/ {
+    zip_mouse_gesture_l22: zip_mouse_gesture_l22 {
+        compatible = "zmk,input-processor-mouse-gesture";
+        #input-processor-cells = <0>;
+        enable-eager-mode;
+        always-active;
+        stroke-size = <15>;
+        movement-threshold = <6>;
+        idle-timeout-ms = <100>;
+        gesture-cooldown-ms = <500>;
+
+        new_tab { pattern = <GESTURE_UP>; bindings = <&kp LG(T)>; };
+        close_tab { pattern = <GESTURE_DOWN>; bindings = <&kp LG(W)>; };
+    };
+
+    zip_mouse_gesture_l22_win: zip_mouse_gesture_l22_win {
+        compatible = "zmk,input-processor-mouse-gesture";
+        #input-processor-cells = <0>;
+        enable-eager-mode;
+        always-active;
+        stroke-size = <15>;
+        movement-threshold = <6>;
+        idle-timeout-ms = <100>;
+        gesture-cooldown-ms = <500>;
+
+        new_tab { pattern = <GESTURE_UP>; bindings = <&kp LC(T)>; };
+        close_tab { pattern = <GESTURE_DOWN>; bindings = <&kp LC(W)>; };
+    };
+};

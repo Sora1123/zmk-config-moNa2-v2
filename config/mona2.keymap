@@ -8,6 +8,8 @@
 #include "gesture/gesture_L12.dtsi"
 #include "gesture/gesture_L13.dtsi"
 #include "gesture/gesture_L20.dtsi"
+#include "gesture/gesture_L22.dtsi"
+#include "gesture/gesture_switcher.dtsi"
 
 #define ZMK_POINTING_DEFAULT_SCRL_VAL 100
 #define MOUSE 5
@@ -23,6 +25,12 @@
 #define WINDOWS_MOUSE 19
 #define GESTURE_MEDIA 20
 #define WINDOWS_MEDIA 21
+#define GESTURE_JKL 22
+#define WINDOWS_JKL 23
+#define SWITCHER 24
+#define SWITCHER_CMD 25
+#define SWITCHER_CTRL 26
+#define WINDOWS_SWITCHER 27
 
 &mt {
     flavor = "balanced";
@@ -77,6 +85,16 @@
         windows_media {
             if-layers = <GESTURE_MEDIA WINDOWS_MODE>;
             then-layer = <WINDOWS_MEDIA>;
+        };
+
+        windows_jkl {
+            if-layers = <GESTURE_JKL WINDOWS_MODE>;
+            then-layer = <WINDOWS_JKL>;
+        };
+
+        windows_switcher {
+            if-layers = <SWITCHER WINDOWS_MODE>;
+            then-layer = <WINDOWS_SWITCHER>;
         };
     };
 
@@ -148,6 +166,23 @@
             layers = <0 MOUSE WINDOWS_MODE WINDOWS_MOUSE>;
         };
 
+        Gesture_JKL {
+            bindings = <&mo GESTURE_JKL>;
+            key-positions = <17 18 19>;
+            timeout-ms = <60>;
+            require-prior-idle-ms = <150>;
+            slow-release;
+            layers = <0 MOUSE WINDOWS_MODE WINDOWS_MOUSE>;
+        };
+
+        Gesture_Switcher {
+            bindings = <&mo SWITCHER>;
+            key-positions = <29 30>;
+            timeout-ms = <40>;
+            require-prior-idle-ms = <150>;
+            layers = <0 MOUSE WINDOWS_MODE WINDOWS_MOUSE>;
+        };
+
         a {
             bindings = <&none>;
             key-positions = <17 29 18 19 31 10 21>;
@@ -178,6 +213,86 @@
             #binding-cells = <1>;
             bindings = <&macro_param_1to1 &kp MACRO_PLACEHOLDER &exit_AML>;
             label = "KP_exit_AML";
+        };
+
+        start_cmd_tab_next: start_cmd_tab_next {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <15>;
+            bindings =
+                <&macro_press &kp LGUI>,
+                <&macro_tap &kp TAB>,
+                <&macro_tap &tog_on SWITCHER_CMD>;
+        };
+
+        start_cmd_tab_prev: start_cmd_tab_prev {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <15>;
+            bindings =
+                <&macro_press &kp LGUI>,
+                <&macro_tap &kp LS(TAB)>,
+                <&macro_tap &tog_on SWITCHER_CMD>;
+        };
+
+        start_alt_tab_next: start_alt_tab_next {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <15>;
+            bindings =
+                <&macro_press &kp LALT>,
+                <&macro_tap &kp TAB>,
+                <&macro_tap &tog_on SWITCHER_CMD>;
+        };
+
+        start_alt_tab_prev: start_alt_tab_prev {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <15>;
+            bindings =
+                <&macro_press &kp LALT>,
+                <&macro_tap &kp LS(TAB)>,
+                <&macro_tap &tog_on SWITCHER_CMD>;
+        };
+
+        start_ctrl_tab_next: start_ctrl_tab_next {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <15>;
+            bindings =
+                <&macro_press &kp LCTRL>,
+                <&macro_tap &kp TAB>,
+                <&macro_tap &tog_on SWITCHER_CTRL>;
+        };
+
+        start_ctrl_tab_prev: start_ctrl_tab_prev {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <10>;
+            tap-ms = <15>;
+            bindings =
+                <&macro_press &kp LCTRL>,
+                <&macro_tap &kp LS(TAB)>,
+                <&macro_tap &tog_on SWITCHER_CTRL>;
+        };
+
+        end_switcher: end_switcher {
+            compatible = "zmk,behavior-macro";
+            #binding-cells = <0>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings =
+                <&macro_release &kp LGUI>,
+                <&macro_release &kp LCTRL>,
+                <&macro_release &kp LALT>,
+                <&macro_tap &tog_off SWITCHER_CMD>,
+                <&macro_tap &tog_off SWITCHER_CTRL>,
+                <&macro_tap &exit_AML>;
         };
     };
 
@@ -211,6 +326,13 @@
             toggle-mode = "off";
         };
 
+        tog_on: toggle_layer_on {
+            compatible = "zmk,behavior-toggle-layer";
+            #binding-cells = <1>;
+            display-name = "Toggle Layer On";
+            toggle-mode = "on";
+        };
+
         mt_exit_AML_on_tap: mt_exit_AML_on_tap {
             compatible = "zmk,behavior-hold-tap";
             label = "MT_exit_AML_ON_TAP";
@@ -220,22 +342,6 @@
             tapping-term-ms = <200>;
             flavor = "balanced";
             quick-tap-ms = <200>;
-        };
-
-        space_tab: space_tab {
-            compatible = "zmk,behavior-mod-morph";
-            #binding-cells = <0>;
-            bindings = <&kp SPACE>, <&kp TAB>;
-            mods = <(MOD_LSFT|MOD_RSFT)>;
-        };
-
-        lt_space_tab: lt_space_tab {
-            compatible = "zmk,behavior-hold-tap";
-            #binding-cells = <2>;
-            flavor = "balanced";
-            tapping-term-ms = <200>;
-            quick-tap-ms = <200>;
-            bindings = <&mo>, <&space_tab>;
         };
     };
 
@@ -247,7 +353,7 @@
 &kp Q                             &kp W         &kp E         &kp R        &kp T                                                     &kp Y        &kp U  &kp I      &kp O    &kp P
 &kp A                             &kp S         &kp D         &kp F        &kp G                                  &lt GESTURE_HISTORY SINGLE_QUOTE  &kp H        &kp J  &kp K      &kp L    &lt 7 SEMICOLON
 &mt_exit_AML_on_tap LEFT_SHIFT Z  &kp X         &kp C         &kp V        &kp B        &lt 5 TAB                 &kp GRAVE                         &kp N        &kp M  &kp COMMA  &kp DOT  &mt RIGHT_SHIFT SLASH
-&kp LCTRL                         &kp LEFT_ALT  &kp LEFT_WIN  &lt 1 LANG2  &lt_space_tab 2 0  &lt_to_layer_0 3 LANG1    &lt 2 BACKSPACE  &lt 3 ENTER                             &lt 5 ESCAPE
+&kp LCTRL                         &kp LEFT_ALT  &kp LEFT_WIN  &lt 1 LANG2  &lt 2 SPACE  &lt_to_layer_0 3 LANG1    &lt 2 BACKSPACE  &lt 3 ENTER                             &kp ESCAPE
             >;
 
             sensor-bindings = <&scroll_up_down>;
@@ -450,6 +556,60 @@
         };
 
         windows_media {
+            bindings = <
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+
+        gesture_jkl {
+            bindings = <
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+
+        windows_jkl {
+            bindings = <
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+
+        switcher {
+            bindings = <
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+
+        switcher_cmd {
+            bindings = <
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+
+        switcher_ctrl {
+            bindings = <
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+                &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
+            >;
+        };
+
+        windows_switcher {
             bindings = <
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans

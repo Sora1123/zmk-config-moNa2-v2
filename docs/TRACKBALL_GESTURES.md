@@ -9,8 +9,8 @@ Use only one gesture/scroll trigger at a time.
 ```text
 Right half
               Y   U   I   O   P    O+P = virtual desktops
-          '   H   J   K   L   ;    J+K = scroll, K+L = Dia Spaces, L+; = window placement
-          `   N   M   ,   .   /    .+/ = volume & brightness; ' = history, ; = tabs
+          '   H   J   K   L   ;    J+K = scroll, K+L = Dia Spaces, J+K+L = new/close tab, L+; = window placement
+          `   N   M   ,   .   /    M+, = interactive app/tab switcher, .+/ = volume & brightness; ' = history, ; = tabs
 ```
 
 The semicolon (right of `L`) is the physical former minus position (base position 20);
@@ -22,8 +22,10 @@ The key left of `H` taps `'` (`"` when shifted) and holds for History; the key l
 | `'` | 12 (History) | Apostrophe / Double quote |
 | `;` | 7 (Tabs) | Semicolon / Colon |
 | K+L | 13 (Dia Spaces & tabs) | Ctrl+Tab |
+| J+K+L | 22 (Tab open/close) | — |
 | O+P | 8 (Virtual desktops) | Cmd+Tab on Mac / Alt+Tab on Windows |
 | L+; | 9 (Window placement) | Maximize / Fill display (Ctrl+Option+Cmd+, on Mac / Win+Up on Windows) |
+| M+, | 24 (Interactive switcher) | — |
 | .+/ | 20 (Media) | Mute / Unmute |
 | J+K | 6 (Scroll) | — |
 
@@ -36,8 +38,10 @@ All combos are available on the base and mouse layers (including Windows mode).
 | `'` | Back page | Forward page | — | — |
 | `;` | Previous tab | Next tab | New tab | Close tab |
 | K+L | Previous Dia Space | Next Dia Space | Previous tab | Next tab |
+| J+K+L | — | — | New tab | Close tab |
 | O+P | Previous virtual desktop | Next virtual desktop | — | — |
 | L+; | Left half | Right half | Mission Control | Show Desktop |
+| M+, | Prev app (Cmd/Alt+Shift+Tab, held) | Next app (Cmd/Alt+Tab, held) | Next tab (Ctrl+Tab, held) | Prev tab (Ctrl+Shift+Tab, held) |
 | .+/ | Brightness down | Brightness up | Volume up | Volume down |
 
 ### Exact shortcuts sent to host
@@ -55,6 +59,12 @@ All combos are available on the base and mouse layers (including Windows mode).
 | Dia up | Shift+Cmd+[ | Ctrl+Page Up |
 | Dia down | Shift+Cmd+] | Ctrl+Page Down |
 | Dia tap (K+L) | Ctrl+Tab | Ctrl+Tab |
+| J+K+L up | Cmd+T | Ctrl+T |
+| J+K+L down | Cmd+W | Ctrl+W |
+| M+, left (hold) | Hold Cmd + Shift+Tab (step left) | Hold Alt + Shift+Tab (step left) |
+| M+, right (hold) | Hold Cmd + Tab (step right) | Hold Alt + Tab (step right) |
+| M+, up (hold) | Hold Ctrl + Tab (step forward) | Hold Ctrl + Tab (step forward) |
+| M+, down (hold) | Hold Ctrl + Shift+Tab (step back) | Hold Ctrl + Shift+Tab (step back) |
 | Desktop left | Ctrl+Left | Win+Ctrl+Left |
 | Desktop right | Ctrl+Right | Win+Ctrl+Right |
 | Window left | Ctrl+Option+Cmd+. | Win+Left |
@@ -91,7 +101,7 @@ Keyboard > Keyboard Shortcuts > Mission Control.
 | Activation | Action |
 | --- | --- |
 | Move trackball | Normal pointer; automatically activates layer 5 after idle |
-| Hold Tab or Esc | Manually activate mouse layer 5 |
+| Hold Tab | Manually activate mouse layer 5 |
 | Hold J+K | Scroll (layer 6) |
 | Hold LANG1 | Alternate scrolling (layer 3) |
 | Hold Space | Precision pointer (layer 2, 1/3 sensitivity) |
@@ -108,7 +118,7 @@ Keyboard > Keyboard Shortcuts > Mission Control.
 Hover over or select a word before pressing D. In automatic mouse mode,
 D is excluded from the position-based exit list, as are the existing
 mouse buttons. Tap Z or another non-excluded key to exit before ordinary
-typing; holding Tab/Esc is a way to deliberately enter mouse mode.
+typing; holding Tab is a way to deliberately enter mouse mode.
 Automatic activation uses a 400 ms idle requirement and 10 s timeout, and exiting any gesture or scroll layer clears auto-mouse mode.
 
 ## Recognition
@@ -131,6 +141,8 @@ testing (COROPIT sensor has X inversion enabled).
 - [Page history gestures](../config/gesture/gesture_L12.dtsi)
 - [Dia Spaces gestures](../config/gesture/gesture_L13.dtsi)
 - [Media gestures (volume & brightness)](../config/gesture/gesture_L20.dtsi)
+- [J+K+L new/close tab gestures](../config/gesture/gesture_L22.dtsi)
+- [Interactive Cmd+Tab / Ctrl+Tab switcher gestures](../config/gesture/gesture_switcher.dtsi)
 - [Input listener and layer listeners](../boards/shields/mona2/mona2.dtsi)
 - [Auto-mouse configuration](../boards/shields/mona2/mona2_r.overlay)
 - [ZMK keycodes](https://v0-3-branch.zmk.dev/docs/keymaps/list-of-keycodes)

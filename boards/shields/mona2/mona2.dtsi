@@ -92,8 +92,19 @@
         status = "okay";
         device = <&pmw3610_tb>;
 
-        // First matching override wins in ZMK v0.3: Windows conditional layers
-        // must precede the base gesture layers, which precede scrolling.
+        // First matching override wins in ZMK v0.3: active switcher sub-modes
+        // (25/26) must precede switcher base layers (24/27); Windows conditional
+        // layers must precede the base gesture layers, which precede scrolling.
+        gest_switcher_cmd {
+            layers = <25>;
+            input-processors = <&zip_mouse_gesture_switcher_cmd &zip_xy_scaler 0 1>;
+        };
+
+        gest_switcher_ctrl {
+            layers = <26>;
+            input-processors = <&zip_mouse_gesture_switcher_ctrl &zip_xy_scaler 0 1>;
+        };
+
         gest_win_on_l7 {
             layers = <14>;
             input-processors = <&zip_mouse_gesture_win &zip_xy_scaler 0 1>;
@@ -124,6 +135,16 @@
             input-processors = <&zip_mouse_gesture_l20_win &zip_xy_scaler 0 1>;
         };
 
+        gest_win_on_l22 {
+            layers = <23>;
+            input-processors = <&zip_mouse_gesture_l22_win &zip_xy_scaler 0 1>;
+        };
+
+        gest_win_switcher {
+            layers = <27>;
+            input-processors = <&zip_mouse_gesture_switcher_win &zip_xy_scaler 0 1>;
+        };
+
         gest_on_l7 {
             layers = <7>;
             input-processors = <&zip_mouse_gesture &zip_xy_scaler 0 1>;
@@ -152,6 +173,16 @@
         gest_on_l20 {
             layers = <20>;
             input-processors = <&zip_mouse_gesture_l20 &zip_xy_scaler 0 1>;
+        };
+
+        gest_on_l22 {
+            layers = <22>;
+            input-processors = <&zip_mouse_gesture_l22 &zip_xy_scaler 0 1>;
+        };
+
+        gest_switcher {
+            layers = <24>;
+            input-processors = <&zip_mouse_gesture_switcher &zip_xy_scaler 0 1>;
         };
 
         dpi_low_on_l2 {
@@ -200,6 +231,16 @@
         gesture_on_l20 {
             layers = <20>;
             bindings = <&none &exit_AML>;
+        };
+
+        gesture_on_l22 {
+            layers = <22>;
+            bindings = <&none &exit_AML>;
+        };
+
+        switcher_exit_l24 {
+            layers = <24>;
+            bindings = <&none &end_switcher>;
         };
 
         scroll_exit_l6 {

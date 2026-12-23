@@ -47,9 +47,7 @@ The default modifier order (left to right) is **Ctrl, Option, Command**,
 matching a MacBook. The rightmost home-row key (right of `L`) taps `;`
 (`:` when shifted); the ordinary minus remains on **hold Space + `;`**.
 The key left of `H` taps `'` (`"` when shifted), and the key left of
-`N` taps `` ` `` (`~` when shifted). Hold Space + the `'` or `` ` ``
-position to type `*` or `/` without Alt-code macros, and hold `Shift`
-(`Z` or `/`) + `Space` to tap `Tab`.
+`N` taps `` ` `` (`~` when shifted). Hold Space + the `'` or `` ` `` position to type `*` or `/` without Alt-code macros.
 
 | Physical modifier position | macOS (default) | Windows mode |
 | --- | --- | --- |
@@ -74,11 +72,14 @@ Hold one trigger for about 200 ms, roll the trackball, then release.
 | `K` + `L` | Previous Dia Space | Next Dia Space | Previous tab | Next tab |
 | `O` + `P` | Previous desktop | Next desktop | — | — |
 | `L` + `;` | Left half | Right half | Mission Control | Show Desktop |
+| `J` + `K` + `L` | — | — | New tab | Close tab |
+| `M` + `,` | Cmd+Shift+Tab / Alt+Shift+Tab (hold) | Cmd+Tab / Alt+Tab (hold) | Ctrl+Tab (hold) | Ctrl+Shift+Tab (hold) |
 | `.` + `/` | Brightness down | Brightness up | Volume up | Volume down |
 
 Tapping `K` + `L` sends `Ctrl + Tab` (recent tab), and tapping `L` + `;` maximizes/fills the window.
+Holding `M` + `,` and rolling Left/Right holds `Cmd` (`Alt` on Windows) while stepping through apps; rolling Up/Down holds `Ctrl` while stepping through tabs; releasing `M` + `,` confirms the selection.
 
-When mouse layer 5 is active (hold Tab/Esc or move the ball normally),
+When mouse layer 5 is active (hold Tab or move the ball normally),
 press **D** for macOS Look Up (Cmd+Ctrl+D). On Windows it remains D.
 
 Normal mouse clicks (J/K/L), mouse buttons 4/5 (M/period), `J + K` scrolling,
