@@ -7,7 +7,8 @@
         stroke-size = <15>;
         movement-threshold = <6>;
         idle-timeout-ms = <100>;
-        gesture-cooldown-ms = <250>;
+        partial-gesture-timeout-ms = <150>;
+        gesture-cooldown-ms = <300>;
 
         cmd_tab_next { pattern = <GESTURE_RIGHT>; bindings = <&start_cmd_tab_next>; };
         cmd_tab_prev { pattern = <GESTURE_LEFT>; bindings = <&start_cmd_tab_prev>; };
@@ -23,7 +24,8 @@
         stroke-size = <15>;
         movement-threshold = <6>;
         idle-timeout-ms = <100>;
-        gesture-cooldown-ms = <250>;
+        partial-gesture-timeout-ms = <150>;
+        gesture-cooldown-ms = <300>;
 
         alt_tab_next { pattern = <GESTURE_RIGHT>; bindings = <&start_alt_tab_next>; };
         alt_tab_prev { pattern = <GESTURE_LEFT>; bindings = <&start_alt_tab_prev>; };
@@ -39,7 +41,8 @@
         stroke-size = <15>;
         movement-threshold = <6>;
         idle-timeout-ms = <100>;
-        gesture-cooldown-ms = <200>;
+        partial-gesture-timeout-ms = <150>;
+        gesture-cooldown-ms = <240>;
 
         next_app { pattern = <GESTURE_RIGHT>; bindings = <&kp TAB>; };
         prev_app { pattern = <GESTURE_LEFT>; bindings = <&kp LS(TAB)>; };
@@ -53,9 +56,10 @@
         stroke-size = <15>;
         movement-threshold = <6>;
         idle-timeout-ms = <100>;
-        gesture-cooldown-ms = <200>;
+        partial-gesture-timeout-ms = <150>;
+        gesture-cooldown-ms = <240>;
 
-        next_tab { pattern = <GESTURE_UP>; bindings = <&kp TAB>; };
-        prev_tab { pattern = <GESTURE_DOWN>; bindings = <&kp LS(TAB)>; };
+        next_tab { pattern = <GESTURE_UP>; bindings = <&kp LC(TAB)>; };
+        prev_tab { pattern = <GESTURE_DOWN>; bindings = <&kp LC(LS(TAB))>; };
     };
 };

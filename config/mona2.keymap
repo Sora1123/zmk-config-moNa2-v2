@@ -218,66 +218,84 @@
         start_cmd_tab_next: start_cmd_tab_next {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            wait-ms = <10>;
-            tap-ms = <15>;
+            wait-ms = <20>;
+            tap-ms = <25>;
             bindings =
                 <&macro_press &kp LGUI>,
                 <&macro_tap &kp TAB>,
+                <&macro_wait_time 170>,
+                <&macro_tap &none>,
+                <&macro_wait_time 0>,
                 <&macro_tap &tog_on SWITCHER_CMD>;
         };
 
         start_cmd_tab_prev: start_cmd_tab_prev {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            wait-ms = <10>;
-            tap-ms = <15>;
+            wait-ms = <20>;
+            tap-ms = <25>;
             bindings =
                 <&macro_press &kp LGUI>,
                 <&macro_tap &kp LS(TAB)>,
+                <&macro_wait_time 170>,
+                <&macro_tap &none>,
+                <&macro_wait_time 0>,
                 <&macro_tap &tog_on SWITCHER_CMD>;
         };
 
         start_alt_tab_next: start_alt_tab_next {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            wait-ms = <10>;
-            tap-ms = <15>;
+            wait-ms = <20>;
+            tap-ms = <25>;
             bindings =
                 <&macro_press &kp LALT>,
                 <&macro_tap &kp TAB>,
+                <&macro_wait_time 170>,
+                <&macro_tap &none>,
+                <&macro_wait_time 0>,
                 <&macro_tap &tog_on SWITCHER_CMD>;
         };
 
         start_alt_tab_prev: start_alt_tab_prev {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            wait-ms = <10>;
-            tap-ms = <15>;
+            wait-ms = <20>;
+            tap-ms = <25>;
             bindings =
                 <&macro_press &kp LALT>,
                 <&macro_tap &kp LS(TAB)>,
+                <&macro_wait_time 170>,
+                <&macro_tap &none>,
+                <&macro_wait_time 0>,
                 <&macro_tap &tog_on SWITCHER_CMD>;
         };
 
         start_ctrl_tab_next: start_ctrl_tab_next {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            wait-ms = <10>;
-            tap-ms = <15>;
+            wait-ms = <20>;
+            tap-ms = <25>;
             bindings =
                 <&macro_press &kp LCTRL>,
                 <&macro_tap &kp TAB>,
+                <&macro_wait_time 170>,
+                <&macro_tap &none>,
+                <&macro_wait_time 0>,
                 <&macro_tap &tog_on SWITCHER_CTRL>;
         };
 
         start_ctrl_tab_prev: start_ctrl_tab_prev {
             compatible = "zmk,behavior-macro";
             #binding-cells = <0>;
-            wait-ms = <10>;
-            tap-ms = <15>;
+            wait-ms = <20>;
+            tap-ms = <25>;
             bindings =
                 <&macro_press &kp LCTRL>,
                 <&macro_tap &kp LS(TAB)>,
+                <&macro_wait_time 170>,
+                <&macro_tap &none>,
+                <&macro_wait_time 0>,
                 <&macro_tap &tog_on SWITCHER_CTRL>;
         };
 
