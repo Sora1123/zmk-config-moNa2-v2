@@ -68,17 +68,23 @@
 };
 
 / {
-    scroll_accel: scroll_accel {
-        compatible = "zmk,input-processor-acceleration";
+    scroll_inertia: scroll_inertia {
+        compatible = "zmk,input-processor-scroll-inertia";
         status = "okay";
         #input-processor-cells = <0>;
-        input-type = <INPUT_EV_REL>;
-        track-remainders;
-        min-factor = <1000>;
-        max-factor = <1400>;
-        speed-threshold = <600>;
-        speed-max = <3500>;
-        acceleration-exponent = <1>;
+        axis = <0>;
+        layer = <6>;
+        scale = <2>;
+        scale-div = <3>;
+        start = <18>;
+        move = <45>;
+        min-events = <6>;
+        decay-fast = <985>;
+        decay-slow = <985>;
+        decay-tail = <985>;
+        friction = <45>;
+        stop = <2>;
+        tick = <8>;
     };
 };
 
@@ -91,10 +97,10 @@
 
     scroll_on_l6 {
         input-processors =
-            <&scroll_accel>,
-            <&zip_xy_scaler 1 12>,
             <&zip_xy_to_scroll_mapper>,
-            <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>;
+            <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>,
+            <&scroll_inertia>,
+            <&zip_scroll_scaler 2 3>;
     };
 
     scroller {
@@ -103,7 +109,7 @@
             // <&zip_xy_transform INPUT_TRANSFORM_XY_SWAP>,        //X軸とY軸の入れ替え
             <&zip_xy_to_scroll_mapper>,                         //スクロールモードに変更
             <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>,   //スクロールのX軸反転
-            <&zip_scroll_scaler 1 5>;                           //スクロール量を1/5倍
+            <&zip_scroll_scaler 2 3>;                           //スクロール量を2/3倍
     };
 
 };

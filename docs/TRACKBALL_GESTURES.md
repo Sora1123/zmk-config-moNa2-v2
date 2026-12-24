@@ -74,10 +74,10 @@ All combos are available on the base and mouse layers (including Windows mode).
 | Window up | Mission Control (`C_AC_DESKTOP_SHOW_ALL_WINDOWS`) | Win+Tab (Task View) |
 | Window down | Cmd+Mission Control (`LGUI` + `C_AC_DESKTOP_SHOW_ALL_WINDOWS`) | Win+D (Show Desktop) |
 | Window tap (L+;) | Ctrl+Option+Cmd+, | Win+Up |
-| Media up | HID Consumer Volume Up (`C_VOL_UP`) | HID Consumer Volume Up (`C_VOL_UP`) |
-| Media down | HID Consumer Volume Down (`C_VOL_DN`) | HID Consumer Volume Down (`C_VOL_DN`) |
-| Media left | HID Consumer Brightness Down (`C_BRI_DN`) | HID Consumer Brightness Down (`C_BRI_DN`) |
-| Media right | HID Consumer Brightness Up (`C_BRI_UP`) | HID Consumer Brightness Up (`C_BRI_UP`) |
+| Media up | Quarter-step Volume Up (`Option+Shift+C_VOL_UP`) | HID Consumer Volume Up (`C_VOL_UP`) |
+| Media down | Quarter-step Volume Down (`Option+Shift+C_VOL_DN`) | HID Consumer Volume Down (`C_VOL_DN`) |
+| Media left | Quarter-step Brightness Down (`Option+Shift+C_BRI_DN`) | HID Consumer Brightness Down (`C_BRI_DN`) |
+| Media right | Quarter-step Brightness Up (`Option+Shift+C_BRI_UP`) | HID Consumer Brightness Up (`C_BRI_UP`) |
 | Mouse layer D | Cmd+Ctrl+D | D |
 
 Back/Forward use dedicated consumer keys in Windows mode; these are
@@ -104,7 +104,7 @@ Keyboard > Keyboard Shortcuts > Mission Control.
 | --- | --- |
 | Move trackball | Normal pointer; automatically activates layer 5 after idle |
 | Hold Tab | Manually activate mouse layer 5 |
-| Hold J+K | Scroll (layer 6; velocity-based acceleration with 1/12 base scaling) |
+| Hold J+K | Scroll (layer 6; free 2D smooth scrolling via `CONFIG_ZMK_POINTING_SMOOTH_SCROLLING=y` with `scroll_inertia` `axis = 0` and 2/3 smooth scaling) |
 | Hold LANG1 | Alternate scrolling (layer 3) |
 | Hold Space | Precision pointer (layer 2, 1/3 sensitivity) |
 
@@ -127,8 +127,9 @@ Automatic activation uses a 400 ms idle requirement and 10 s timeout, and exitin
 
 The five navigation/window gesture groups use eager mode, stroke size 15, movement threshold 6,
 100 ms idle timeout and 500 ms cooldown. The Media gesture group (layer 20) uses eager mode with
-stroke size 5, movement threshold 1, 100 ms idle timeout, 150 ms partial-gesture timeout,
-and 40 ms cooldown (15 ms tap) for responsive continuous stepping while rolling volume or brightness. Cursor movement is suppressed
+stroke size 3, movement threshold 1, 100 ms idle timeout, 150 ms partial-gesture timeout,
+and 35 ms cooldown (15 ms tap) on macOS (stroke size 5, 40 ms cooldown on Windows)
+for responsive continuous stepping while rolling volume or brightness. Cursor movement is suppressed
 during a gesture. Windows conditional layers are evaluated before Mac
 gesture layers in the ZMK input listener, and gestures take priority over
 scroll/precision overrides. Real hardware direction and timing still require
