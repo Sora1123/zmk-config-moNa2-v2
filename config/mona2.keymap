@@ -177,7 +177,7 @@
 
         Gesture_Switcher {
             bindings = <&mo SWITCHER>;
-            key-positions = <29 30>;
+            key-positions = <30 31>;
             timeout-ms = <40>;
             require-prior-idle-ms = <150>;
             layers = <0 MOUSE WINDOWS_MODE WINDOWS_MOUSE>;

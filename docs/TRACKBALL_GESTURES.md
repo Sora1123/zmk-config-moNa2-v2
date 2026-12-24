@@ -10,7 +10,7 @@ Use only one gesture/scroll trigger at a time.
 Right half
               Y   U   I   O   P    O+P = virtual desktops
           '   H   J   K   L   ;    J+K = scroll, K+L = Dia Spaces, J+K+L = new/close tab, L+; = window placement
-          `   N   M   ,   .   /    M+, = interactive app/tab switcher, .+/ = volume & brightness; ' = history, ; = tabs
+          `   N   M   ,   .   /    ,+. = interactive app/tab switcher, .+/ = volume & brightness; ' = history, ; = tabs
 ```
 
 The semicolon (right of `L`) is the physical former minus position (base position 20);
@@ -25,7 +25,7 @@ The key left of `H` taps `'` (`"` when shifted) and holds for History; the key l
 | J+K+L | 22 (Tab open/close) | — |
 | O+P | 8 (Virtual desktops) | Cmd+Tab on Mac / Alt+Tab on Windows |
 | L+; | 9 (Window placement) | Maximize / Fill display (Ctrl+Option+Cmd+, on Mac / Win+Up on Windows) |
-| M+, | 24 (Interactive switcher) | — |
+| ,+. | 24 (Interactive switcher) | — |
 | .+/ | 20 (Media) | Mute / Unmute |
 | J+K | 6 (Scroll) | — |
 
@@ -41,7 +41,7 @@ All combos are available on the base and mouse layers (including Windows mode).
 | J+K+L | Back page | Forward page | New tab | Close tab |
 | O+P | Previous virtual desktop | Next virtual desktop | — | — |
 | L+; | Left half | Right half | Mission Control | Show Desktop |
-| M+, | Prev app (Cmd/Alt+Shift+Tab, held) | Next app (Cmd/Alt+Tab, held) | Prev tab (Ctrl+Shift+Tab, held) | Next tab (Ctrl+Tab, held) |
+| ,+. | Prev app (Cmd/Alt+Shift+Tab, held) | Next app (Cmd/Alt+Tab, held) | Prev tab (Ctrl+Shift+Tab, held) | Next tab (Ctrl+Tab, held) |
 | .+/ | Brightness down | Brightness up | Volume up | Volume down |
 
 ### Exact shortcuts sent to host
@@ -63,10 +63,10 @@ All combos are available on the base and mouse layers (including Windows mode).
 | J+K+L right | Cmd+] | HID Consumer AC Forward |
 | J+K+L up | Cmd+T | Ctrl+T |
 | J+K+L down | Cmd+W | Ctrl+W |
-| M+, left (hold) | Hold Cmd + Shift+Tab (step left) | Hold Alt + Shift+Tab (step left) |
-| M+, right (hold) | Hold Cmd + Tab (step right) | Hold Alt + Tab (step right) |
-| M+, up (hold) | Hold Ctrl + Shift+Tab (step back) | Hold Ctrl + Shift+Tab (step back) |
-| M+, down (hold) | Hold Ctrl + Tab (step forward) | Hold Ctrl + Tab (step forward) |
+| ,+. left (hold) | Hold Cmd + Shift+Tab (step left) | Hold Alt + Shift+Tab (step left) |
+| ,+. right (hold) | Hold Cmd + Tab (step right) | Hold Alt + Tab (step right) |
+| ,+. up (hold) | Hold Ctrl + Shift+Tab (step back) | Hold Ctrl + Shift+Tab (step back) |
+| ,+. down (hold) | Hold Ctrl + Tab (step forward) | Hold Ctrl + Tab (step forward) |
 | Desktop left | Ctrl+Left | Win+Ctrl+Left |
 | Desktop right | Ctrl+Right | Win+Ctrl+Right |
 | Window left | Ctrl+Option+Cmd+. | Win+Left |
