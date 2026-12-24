@@ -322,14 +322,14 @@
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
             tap-ms = <20>;
-            bindings = <&msc SCRL_DOWN>, <&msc SCRL_UP>;
+            bindings = <&msc SCRL_UP>, <&msc SCRL_DOWN>;
         };
 
         scroll_right_left: mouse_wheel_right_left {
             compatible = "zmk,behavior-sensor-rotate";
             #sensor-binding-cells = <0>;
             tap-ms = <20>;
-            bindings = <&msc SCRL_LEFT>, <&msc SCRL_RIGHT>;
+            bindings = <&msc SCRL_RIGHT>, <&msc SCRL_LEFT>;
         };
 
         tog_off: toggle_layer_off {
@@ -402,7 +402,7 @@
 &trans       &trans              &trans              &trans               &trans         &trans    &kp DEL         &trans                                           &trans
             >;
 
-            sensor-bindings = <&inc_dec_kp LC(TAB) LC(LS(TAB))>;
+            sensor-bindings = <&scroll_right_left>;
         };
 
         layer_4 {
@@ -485,6 +485,8 @@
                 &trans  &trans  &trans  &trans  &trans  &trans  &kp LG(PRINTSCREEN)  &trans  &trans  &trans  &trans  &trans
                 &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans  &trans
             >;
+
+            sensor-bindings = <&scroll_right_left>;
         };
 
         gesture_history {
