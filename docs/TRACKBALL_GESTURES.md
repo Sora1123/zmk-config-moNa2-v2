@@ -38,7 +38,7 @@ All combos are available on the base and mouse layers (including Windows mode).
 | `'` | Back page | Forward page | — | — |
 | `;` | Previous tab | Next tab | New tab | Close tab |
 | K+L | Previous Dia Space | Next Dia Space | Previous tab | Next tab |
-| J+K+L | — | — | New tab | Close tab |
+| J+K+L | Back page | Forward page | New tab | Close tab |
 | O+P | Previous virtual desktop | Next virtual desktop | — | — |
 | L+; | Left half | Right half | Mission Control | Show Desktop |
 | M+, | Prev app (Cmd/Alt+Shift+Tab, held) | Next app (Cmd/Alt+Tab, held) | Next tab (Ctrl+Tab, held) | Prev tab (Ctrl+Shift+Tab, held) |
@@ -59,6 +59,8 @@ All combos are available on the base and mouse layers (including Windows mode).
 | Dia up | Shift+Cmd+[ | Ctrl+Page Up |
 | Dia down | Shift+Cmd+] | Ctrl+Page Down |
 | Dia tap (K+L) | Ctrl+Tab | Ctrl+Tab |
+| J+K+L left | Cmd+[ | HID Consumer AC Back |
+| J+K+L right | Cmd+] | HID Consumer AC Forward |
 | J+K+L up | Cmd+T | Ctrl+T |
 | J+K+L down | Cmd+W | Ctrl+W |
 | M+, left (hold) | Hold Cmd + Shift+Tab (step left) | Hold Alt + Shift+Tab (step left) |
@@ -102,7 +104,7 @@ Keyboard > Keyboard Shortcuts > Mission Control.
 | --- | --- |
 | Move trackball | Normal pointer; automatically activates layer 5 after idle |
 | Hold Tab | Manually activate mouse layer 5 |
-| Hold J+K | Scroll (layer 6) |
+| Hold J+K | Scroll (layer 6; velocity-based acceleration with 1/16 base scaling) |
 | Hold LANG1 | Alternate scrolling (layer 3) |
 | Hold Space | Precision pointer (layer 2, 1/3 sensitivity) |
 

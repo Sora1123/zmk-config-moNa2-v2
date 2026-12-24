@@ -72,7 +72,7 @@ Hold one trigger for about 200 ms, roll the trackball, then release.
 | `K` + `L` | Previous Dia Space | Next Dia Space | Previous tab | Next tab |
 | `O` + `P` | Previous desktop | Next desktop | — | — |
 | `L` + `;` | Left half | Right half | Mission Control | Show Desktop |
-| `J` + `K` + `L` | — | — | New tab | Close tab |
+| `J` + `K` + `L` | Back page | Forward page | New tab | Close tab |
 | `M` + `,` | Cmd+Shift+Tab / Alt+Shift+Tab (hold) | Cmd+Tab / Alt+Tab (hold) | Ctrl+Tab (hold) | Ctrl+Shift+Tab (hold) |
 | `.` + `/` | Brightness down | Brightness up | Volume up | Volume down |
 

@@ -11,6 +11,8 @@
 
         new_tab { pattern = <GESTURE_UP>; bindings = <&kp LG(T)>; };
         close_tab { pattern = <GESTURE_DOWN>; bindings = <&kp LG(W)>; };
+        history_back { pattern = <GESTURE_LEFT>; bindings = <&kp LG(LEFT_BRACKET)>; };
+        history_forward { pattern = <GESTURE_RIGHT>; bindings = <&kp LG(RIGHT_BRACKET)>; };
     };
 
     zip_mouse_gesture_l22_win: zip_mouse_gesture_l22_win {
@@ -25,5 +27,7 @@
 
         new_tab { pattern = <GESTURE_UP>; bindings = <&kp LC(T)>; };
         close_tab { pattern = <GESTURE_DOWN>; bindings = <&kp LC(W)>; };
+        history_back { pattern = <GESTURE_LEFT>; bindings = <&kp C_AC_BACK>; };
+        history_forward { pattern = <GESTURE_RIGHT>; bindings = <&kp C_AC_FORWARD>; };
     };
 };
