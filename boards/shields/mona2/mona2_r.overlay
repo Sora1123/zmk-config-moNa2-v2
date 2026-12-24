@@ -74,11 +74,11 @@
         #input-processor-cells = <0>;
         input-type = <INPUT_EV_REL>;
         track-remainders;
-        min-factor = <600>;
-        max-factor = <3500>;
-        speed-threshold = <400>;
-        speed-max = <2500>;
-        acceleration-exponent = <2>;
+        min-factor = <1000>;
+        max-factor = <1400>;
+        speed-threshold = <600>;
+        speed-max = <3500>;
+        acceleration-exponent = <1>;
     };
 };
 
@@ -92,7 +92,7 @@
     scroll_on_l6 {
         input-processors =
             <&scroll_accel>,
-            <&zip_xy_scaler 1 16>,
+            <&zip_xy_scaler 1 12>,
             <&zip_xy_to_scroll_mapper>,
             <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>;
     };

@@ -104,7 +104,7 @@ Keyboard > Keyboard Shortcuts > Mission Control.
 | --- | --- |
 | Move trackball | Normal pointer; automatically activates layer 5 after idle |
 | Hold Tab | Manually activate mouse layer 5 |
-| Hold J+K | Scroll (layer 6; velocity-based acceleration with 1/16 base scaling) |
+| Hold J+K | Scroll (layer 6; velocity-based acceleration with 1/12 base scaling) |
 | Hold LANG1 | Alternate scrolling (layer 3) |
 | Hold Space | Precision pointer (layer 2, 1/3 sensitivity) |
 
