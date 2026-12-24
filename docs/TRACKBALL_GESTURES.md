@@ -41,7 +41,7 @@ All combos are available on the base and mouse layers (including Windows mode).
 | J+K+L | Back page | Forward page | New tab | Close tab |
 | O+P | Previous virtual desktop | Next virtual desktop | — | — |
 | L+; | Left half | Right half | Mission Control | Show Desktop |
-| M+, | Prev app (Cmd/Alt+Shift+Tab, held) | Next app (Cmd/Alt+Tab, held) | Next tab (Ctrl+Tab, held) | Prev tab (Ctrl+Shift+Tab, held) |
+| M+, | Prev app (Cmd/Alt+Shift+Tab, held) | Next app (Cmd/Alt+Tab, held) | Prev tab (Ctrl+Shift+Tab, held) | Next tab (Ctrl+Tab, held) |
 | .+/ | Brightness down | Brightness up | Volume up | Volume down |
 
 ### Exact shortcuts sent to host
@@ -65,8 +65,8 @@ All combos are available on the base and mouse layers (including Windows mode).
 | J+K+L down | Cmd+W | Ctrl+W |
 | M+, left (hold) | Hold Cmd + Shift+Tab (step left) | Hold Alt + Shift+Tab (step left) |
 | M+, right (hold) | Hold Cmd + Tab (step right) | Hold Alt + Tab (step right) |
-| M+, up (hold) | Hold Ctrl + Tab (step forward) | Hold Ctrl + Tab (step forward) |
-| M+, down (hold) | Hold Ctrl + Shift+Tab (step back) | Hold Ctrl + Shift+Tab (step back) |
+| M+, up (hold) | Hold Ctrl + Shift+Tab (step back) | Hold Ctrl + Shift+Tab (step back) |
+| M+, down (hold) | Hold Ctrl + Tab (step forward) | Hold Ctrl + Tab (step forward) |
 | Desktop left | Ctrl+Left | Win+Ctrl+Left |
 | Desktop right | Ctrl+Right | Win+Ctrl+Right |
 | Window left | Ctrl+Option+Cmd+. | Win+Left |

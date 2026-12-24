@@ -73,7 +73,7 @@ Hold one trigger for about 200 ms, roll the trackball, then release.
 | `O` + `P` | Previous desktop | Next desktop | — | — |
 | `L` + `;` | Left half | Right half | Mission Control | Show Desktop |
 | `J` + `K` + `L` | Back page | Forward page | New tab | Close tab |
-| `M` + `,` | Cmd+Shift+Tab / Alt+Shift+Tab (hold) | Cmd+Tab / Alt+Tab (hold) | Ctrl+Tab (hold) | Ctrl+Shift+Tab (hold) |
+| `M` + `,` | Cmd+Shift+Tab / Alt+Shift+Tab (hold) | Cmd+Tab / Alt+Tab (hold) | Ctrl+Shift+Tab (hold) | Ctrl+Tab (hold) |
 | `.` + `/` | Brightness down | Brightness up | Volume up | Volume down |
 
 Tapping `K` + `L` sends `Ctrl + Tab` (recent tab), and tapping `L` + `;` maximizes/fills the window.

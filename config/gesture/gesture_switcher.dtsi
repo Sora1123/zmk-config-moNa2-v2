@@ -12,8 +12,8 @@
 
         cmd_tab_next { pattern = <GESTURE_RIGHT>; bindings = <&start_cmd_tab_next>; };
         cmd_tab_prev { pattern = <GESTURE_LEFT>; bindings = <&start_cmd_tab_prev>; };
-        ctrl_tab_next { pattern = <GESTURE_UP>; bindings = <&start_ctrl_tab_next>; };
-        ctrl_tab_prev { pattern = <GESTURE_DOWN>; bindings = <&start_ctrl_tab_prev>; };
+        ctrl_tab_prev { pattern = <GESTURE_UP>; bindings = <&start_ctrl_tab_prev>; };
+        ctrl_tab_next { pattern = <GESTURE_DOWN>; bindings = <&start_ctrl_tab_next>; };
     };
 
     zip_mouse_gesture_switcher_win: zip_mouse_gesture_switcher_win {
@@ -29,8 +29,8 @@
 
         alt_tab_next { pattern = <GESTURE_RIGHT>; bindings = <&start_alt_tab_next>; };
         alt_tab_prev { pattern = <GESTURE_LEFT>; bindings = <&start_alt_tab_prev>; };
-        ctrl_tab_next { pattern = <GESTURE_UP>; bindings = <&start_ctrl_tab_next>; };
-        ctrl_tab_prev { pattern = <GESTURE_DOWN>; bindings = <&start_ctrl_tab_prev>; };
+        ctrl_tab_prev { pattern = <GESTURE_UP>; bindings = <&start_ctrl_tab_prev>; };
+        ctrl_tab_next { pattern = <GESTURE_DOWN>; bindings = <&start_ctrl_tab_next>; };
     };
 
     zip_mouse_gesture_switcher_cmd: zip_mouse_gesture_switcher_cmd {
@@ -59,7 +59,7 @@
         partial-gesture-timeout-ms = <150>;
         gesture-cooldown-ms = <240>;
 
-        next_tab { pattern = <GESTURE_UP>; bindings = <&kp LC(TAB)>; };
-        prev_tab { pattern = <GESTURE_DOWN>; bindings = <&kp LC(LS(TAB))>; };
+        prev_tab { pattern = <GESTURE_UP>; bindings = <&kp LC(LS(TAB))>; };
+        next_tab { pattern = <GESTURE_DOWN>; bindings = <&kp LC(TAB)>; };
     };
 };
