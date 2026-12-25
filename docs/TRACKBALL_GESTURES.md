@@ -104,7 +104,7 @@ Keyboard > Keyboard Shortcuts > Mission Control.
 | --- | --- |
 | Move trackball | Normal pointer; automatically activates layer 5 after idle |
 | Hold Tab | Manually activate mouse layer 5 |
-| Hold J+K | Scroll (layer 6; free 2D smooth scrolling via `CONFIG_ZMK_POINTING_SMOOTH_SCROLLING=y` with `scroll_inertia` `axis = 0` and 2/3 smooth scaling) |
+| Hold J+K | Scroll (layer 6; free 2D scrolling with `scroll_inertia` `axis = 0` and 1/18 scaling for short- and long-flick deceleration) |
 | Hold LANG1 | Alternate scrolling (layer 3) |
 | Hold Space | Precision pointer (layer 2, 1/3 sensitivity) |
 

@@ -74,15 +74,16 @@
         #input-processor-cells = <0>;
         axis = <0>;
         layer = <6>;
-        scale = <2>;
-        scale-div = <3>;
-        start = <18>;
-        move = <45>;
-        min-events = <6>;
+        scale = <1>;
+        scale-div = <18>;
+        start = <6>;
+        move = <15>;
+        min-events = <3>;
+        decel-samples = <2>;
         decay-fast = <985>;
         decay-slow = <985>;
         decay-tail = <985>;
-        friction = <45>;
+        friction = <35>;
         stop = <2>;
         tick = <8>;
     };
@@ -100,7 +101,7 @@
             <&zip_xy_to_scroll_mapper>,
             <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>,
             <&scroll_inertia>,
-            <&zip_scroll_scaler 2 3>;
+            <&zip_scroll_scaler 1 18>;
     };
 
     scroller {
@@ -109,7 +110,7 @@
             // <&zip_xy_transform INPUT_TRANSFORM_XY_SWAP>,        //X軸とY軸の入れ替え
             <&zip_xy_to_scroll_mapper>,                         //スクロールモードに変更
             <&zip_scroll_transform INPUT_TRANSFORM_X_INVERT>,   //スクロールのX軸反転
-            <&zip_scroll_scaler 2 3>;                           //スクロール量を2/3倍
+            <&zip_scroll_scaler 1 12>;                          //スクロール量を1/12倍
     };
 
 };
