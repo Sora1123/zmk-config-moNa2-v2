@@ -94,7 +94,7 @@
     zip_mona2_media_axis_lock: zip_mona2_media_axis_lock {
         compatible = "zmk,input-processor-mona2-axis-lock";
         #input-processor-cells = <0>;
-        lock-threshold = <3>;
+        lock-threshold = <6>;
         idle-reset-ms = <220>;
     };
 

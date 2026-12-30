@@ -38,8 +38,7 @@ static int mona2_axis_lock_handle_event(const struct device *dev, struct input_e
     ARG_UNUSED(state);
 
     if (event->type != INPUT_EV_REL ||
-        (event->code != INPUT_REL_X && event->code != INPUT_REL_Y) ||
-        event->value == 0) {
+        (event->code != INPUT_REL_X && event->code != INPUT_REL_Y)) {
         return ZMK_INPUT_PROC_CONTINUE;
     }
 
@@ -49,48 +48,60 @@ static int mona2_axis_lock_handle_event(const struct device *dev, struct input_e
     unsigned int key = irq_lock();
     int64_t now = k_uptime_get();
 
-    if (data->has_motion && (now - data->last_motion_ms >= cfg->idle_reset_ms)) {
+    if (event->value != 0 && data->has_motion && (now - data->last_motion_ms >= cfg->idle_reset_ms)) {
         data->locked = MONA2_AXIS_NONE;
         data->accum_x = 0;
         data->accum_y = 0;
     }
 
     if (data->locked == MONA2_AXIS_NONE) {
-        data->last_motion_ms = now;
-        data->has_motion = true;
+        if (event->value != 0) {
+            data->last_motion_ms = now;
+            data->has_motion = true;
 
-        if (event->code == INPUT_REL_X) {
-            data->accum_x += event->value;
-        } else {
-            data->accum_y += event->value;
+            if (event->code == INPUT_REL_X) {
+                data->accum_x += event->value;
+            } else {
+                data->accum_y += event->value;
+            }
         }
 
-        int32_t ax = abs(data->accum_x);
-        int32_t ay = abs(data->accum_y);
-        if (ax < cfg->lock_threshold && ay < cfg->lock_threshold) {
+        if (!event->sync) {
             event->value = 0;
-        } else if (ay >= ax) {
-            data->locked = MONA2_AXIS_Y;
-            event->value = (event->code == INPUT_REL_Y) ? data->accum_y : 0;
-            data->accum_x = 0;
-            data->accum_y = 0;
         } else {
-            data->locked = MONA2_AXIS_X;
-            event->value = (event->code == INPUT_REL_X) ? data->accum_x : 0;
-            data->accum_x = 0;
-            data->accum_y = 0;
+            int32_t ax = abs(data->accum_x);
+            int32_t ay = abs(data->accum_y);
+            if ((ax + ay) < cfg->lock_threshold) {
+                event->value = 0;
+            } else if (ay >= ax) {
+                data->locked = MONA2_AXIS_Y;
+                event->code = INPUT_REL_Y;
+                event->value = data->accum_y;
+                data->accum_x = 0;
+                data->accum_y = 0;
+            } else {
+                data->locked = MONA2_AXIS_X;
+                event->code = INPUT_REL_X;
+                event->value = data->accum_x;
+                data->accum_x = 0;
+                data->accum_y = 0;
+            }
         }
     } else if (data->locked == MONA2_AXIS_Y) {
         if (event->code == INPUT_REL_Y) {
-            data->last_motion_ms = now;
-            data->has_motion = true;
+            if (event->value != 0) {
+                data->last_motion_ms = now;
+                data->has_motion = true;
+            }
         } else {
             event->value = 0;
         }
     } else {
         if (event->code == INPUT_REL_X) {
-            data->last_motion_ms = now;
-            data->has_motion = true;
+            if (event->value != 0) {
+                data->last_motion_ms = now;
+                data->has_motion = true;
+            }
         } else {
             event->value = 0;
         }
@@ -107,7 +118,7 @@ static const struct zmk_input_processor_driver_api mona2_axis_lock_api = {
 #define MONA2_AXIS_LOCK_INST(n)                                                                     \
     static struct mona2_axis_lock_data mona2_axis_lock_data_##n;                                    \
     static const struct mona2_axis_lock_config mona2_axis_lock_cfg_##n = {                          \
-        .lock_threshold = DT_INST_PROP_OR(n, lock_threshold, 3),                                    \
+        .lock_threshold = DT_INST_PROP_OR(n, lock_threshold, 6),                                    \
         .idle_reset_ms = DT_INST_PROP_OR(n, idle_reset_ms, 220),                                    \
     };                                                                                              \
     DEVICE_DT_INST_DEFINE(n, NULL, NULL, &mona2_axis_lock_data_##n, &mona2_axis_lock_cfg_##n,     \
