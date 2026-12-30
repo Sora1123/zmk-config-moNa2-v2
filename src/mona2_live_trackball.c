@@ -14,17 +14,36 @@
 #include <stdlib.h>
 #include <string.h>
 
+#include "mona2_live_tuning.h"
+
 LOG_MODULE_REGISTER(mona2_live_trackball, CONFIG_ZMK_LOG_LEVEL);
 
 #define MONA2_PROFILE_COUNT 6
 #define MONA2_MIN_SCALE 1
 #define MONA2_MAX_SCALE 32
 #define MONA2_TB_MAGIC 0x4D325442U
-#define MONA2_TB_VERSION 1U
+#define MONA2_TB_VERSION_V1 1U
+#define MONA2_TB_VERSION 2U
+
+#define MONA2_SW_IDLE_DEFAULT 400U
+#define MONA2_SW_IDLE_MIN 100U
+#define MONA2_SW_IDLE_MAX 3000U
+
+#define MONA2_MD_IDLE_DEFAULT 220U
+#define MONA2_MD_IDLE_MIN 50U
+#define MONA2_MD_IDLE_MAX 2000U
 
 struct mona2_ratio {
     uint8_t mul;
     uint8_t div;
+};
+
+struct mona2_persisted_state_v1 {
+    uint32_t magic;
+    uint16_t version;
+    uint16_t reserved;
+    struct mona2_ratio global;
+    struct mona2_ratio profiles[MONA2_PROFILE_COUNT];
 };
 
 struct mona2_persisted_state {
@@ -33,12 +52,16 @@ struct mona2_persisted_state {
     uint16_t reserved;
     struct mona2_ratio global;
     struct mona2_ratio profiles[MONA2_PROFILE_COUNT];
+    uint16_t switcher_idle_ms;
+    uint16_t media_idle_ms;
 };
 
 struct mona2_runtime_state {
     struct mona2_ratio global;
     struct mona2_ratio profiles[MONA2_PROFILE_COUNT];
     int32_t rem[MONA2_PROFILE_COUNT][2];
+    uint16_t switcher_idle_ms;
+    uint16_t media_idle_ms;
     bool saved;
 };
 
@@ -63,8 +86,24 @@ static struct mona2_runtime_state tb_state = {
         {1, 1},
     },
     .rem = {{0}},
+    .switcher_idle_ms = MONA2_SW_IDLE_DEFAULT,
+    .media_idle_ms = MONA2_MD_IDLE_DEFAULT,
     .saved = true,
 };
+
+uint32_t mona2_get_switcher_idle_ms(void) {
+    unsigned int key = irq_lock();
+    uint32_t val = tb_state.switcher_idle_ms;
+    irq_unlock(key);
+    return val;
+}
+
+uint32_t mona2_get_media_idle_ms(void) {
+    unsigned int key = irq_lock();
+    uint32_t val = tb_state.media_idle_ms;
+    irq_unlock(key);
+    return val;
+}
 
 struct mona2_scaler_config {
     uint8_t type;
@@ -85,6 +124,8 @@ static void mona2_reset_defaults_locked(void) {
         tb_state.rem[i][0] = 0;
         tb_state.rem[i][1] = 0;
     }
+    tb_state.switcher_idle_ms = MONA2_SW_IDLE_DEFAULT;
+    tb_state.media_idle_ms = MONA2_MD_IDLE_DEFAULT;
     tb_state.saved = true;
 }
 
@@ -154,6 +195,36 @@ static int mona2_tb_settings_set(const char *name, size_t len, settings_read_cb 
     if (strcmp(name, "tb") != 0) {
         return -ENOENT;
     }
+
+    if (len == sizeof(struct mona2_persisted_state_v1)) {
+        struct mona2_persisted_state_v1 loaded_v1;
+        int rc = read_cb(cb_arg, &loaded_v1, sizeof(loaded_v1));
+        if (rc < 0) {
+            return rc;
+        }
+        if (loaded_v1.magic != MONA2_TB_MAGIC || loaded_v1.version != MONA2_TB_VERSION_V1 ||
+            !mona2_ratio_valid(loaded_v1.global.mul, loaded_v1.global.div)) {
+            return -EINVAL;
+        }
+        for (size_t i = 0; i < MONA2_PROFILE_COUNT; i++) {
+            if (!mona2_ratio_valid(loaded_v1.profiles[i].mul, loaded_v1.profiles[i].div)) {
+                return -EINVAL;
+            }
+        }
+        unsigned int key = irq_lock();
+        tb_state.global = loaded_v1.global;
+        for (size_t i = 0; i < MONA2_PROFILE_COUNT; i++) {
+            tb_state.profiles[i] = loaded_v1.profiles[i];
+            tb_state.rem[i][0] = 0;
+            tb_state.rem[i][1] = 0;
+        }
+        tb_state.switcher_idle_ms = MONA2_SW_IDLE_DEFAULT;
+        tb_state.media_idle_ms = MONA2_MD_IDLE_DEFAULT;
+        tb_state.saved = true;
+        irq_unlock(key);
+        return 0;
+    }
+
     struct mona2_persisted_state loaded;
     if (len != sizeof(loaded)) {
         return -EINVAL;
@@ -171,6 +242,10 @@ static int mona2_tb_settings_set(const char *name, size_t len, settings_read_cb 
             return -EINVAL;
         }
     }
+    if (loaded.switcher_idle_ms < MONA2_SW_IDLE_MIN || loaded.switcher_idle_ms > MONA2_SW_IDLE_MAX ||
+        loaded.media_idle_ms < MONA2_MD_IDLE_MIN || loaded.media_idle_ms > MONA2_MD_IDLE_MAX) {
+        return -EINVAL;
+    }
 
     unsigned int key = irq_lock();
     tb_state.global = loaded.global;
@@ -179,6 +254,8 @@ static int mona2_tb_settings_set(const char *name, size_t len, settings_read_cb 
         tb_state.rem[i][0] = 0;
         tb_state.rem[i][1] = 0;
     }
+    tb_state.switcher_idle_ms = loaded.switcher_idle_ms;
+    tb_state.media_idle_ms = loaded.media_idle_ms;
     tb_state.saved = true;
     irq_unlock(key);
 
@@ -211,9 +288,9 @@ static void mona2_uart_send_state(void) {
     snap = tb_state;
     irq_unlock(key);
 
-    char out[192];
+    char out[224];
     snprintf(out, sizeof(out),
-             "MONA2 STATE G=%u/%u P0=%u/%u P1=%u/%u P2=%u/%u P3=%u/%u P4=%u/%u P5=%u/%u SAVED=%d",
+             "MONA2 STATE G=%u/%u P0=%u/%u P1=%u/%u P2=%u/%u P3=%u/%u P4=%u/%u P5=%u/%u SW=%u MD=%u SAVED=%d",
              snap.global.mul, snap.global.div,
              snap.profiles[0].mul, snap.profiles[0].div,
              snap.profiles[1].mul, snap.profiles[1].div,
@@ -221,6 +298,7 @@ static void mona2_uart_send_state(void) {
              snap.profiles[3].mul, snap.profiles[3].div,
              snap.profiles[4].mul, snap.profiles[4].div,
              snap.profiles[5].mul, snap.profiles[5].div,
+             snap.switcher_idle_ms, snap.media_idle_ms,
              snap.saved ? 1 : 0);
     mona2_uart_write_line(out);
 }
@@ -234,7 +312,7 @@ static void mona2_handle_command(char *cmd) {
     }
 
     if (strcmp(cmd, "MONA2 PING") == 0) {
-        mona2_uart_write_line("MONA2 PONG v1");
+        mona2_uart_write_line("MONA2 PONG v2");
         return;
     }
     if (strcmp(cmd, "MONA2 GET") == 0) {
@@ -252,6 +330,8 @@ static void mona2_handle_command(char *cmd) {
         for (size_t i = 0; i < MONA2_PROFILE_COUNT; i++) {
             payload.profiles[i] = tb_state.profiles[i];
         }
+        payload.switcher_idle_ms = tb_state.switcher_idle_ms;
+        payload.media_idle_ms = tb_state.media_idle_ms;
         irq_unlock(key);
 
         int rc = settings_save_one("mona2/tb", &payload, sizeof(payload));
@@ -284,8 +364,45 @@ static void mona2_handle_command(char *cmd) {
         char *p = cmd + 10;
         char *tok_slot = strtok(p, " \t");
         char *tok_mul = strtok(NULL, " \t");
+        if (!tok_slot || !tok_mul) {
+            mona2_uart_write_line("MONA2 ERR bad_args");
+            return;
+        }
+
+        if (strcmp(tok_slot, "SW") == 0) {
+            long val_l = strtol(tok_mul, NULL, 10);
+            if (val_l < MONA2_SW_IDLE_MIN || val_l > MONA2_SW_IDLE_MAX) {
+                mona2_uart_write_line("MONA2 ERR out_of_range");
+                return;
+            }
+            unsigned int key = irq_lock();
+            tb_state.switcher_idle_ms = (uint16_t)val_l;
+            tb_state.saved = false;
+            irq_unlock(key);
+            char ok[48];
+            snprintf(ok, sizeof(ok), "MONA2 OK SW=%u", (unsigned int)val_l);
+            mona2_uart_write_line(ok);
+            return;
+        }
+
+        if (strcmp(tok_slot, "MD") == 0) {
+            long val_l = strtol(tok_mul, NULL, 10);
+            if (val_l < MONA2_MD_IDLE_MIN || val_l > MONA2_MD_IDLE_MAX) {
+                mona2_uart_write_line("MONA2 ERR out_of_range");
+                return;
+            }
+            unsigned int key = irq_lock();
+            tb_state.media_idle_ms = (uint16_t)val_l;
+            tb_state.saved = false;
+            irq_unlock(key);
+            char ok[48];
+            snprintf(ok, sizeof(ok), "MONA2 OK MD=%u", (unsigned int)val_l);
+            mona2_uart_write_line(ok);
+            return;
+        }
+
         char *tok_div = strtok(NULL, " \t");
-        if (!tok_slot || !tok_mul || !tok_div) {
+        if (!tok_div) {
             mona2_uart_write_line("MONA2 ERR bad_args");
             return;
         }

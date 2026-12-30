@@ -13,6 +13,7 @@
 #include <zmk/keymap.h>
 
 #include <limits.h>
+#include "mona2_live_tuning.h"
 
 LOG_MODULE_DECLARE(mona2_live_trackball, CONFIG_ZMK_LOG_LEVEL);
 
@@ -82,21 +83,25 @@ static int mona2_switcher_reset_handle_event(const struct device *dev, struct in
 
     bool cmd_active = zmk_keymap_layer_active(cfg->cmd_layer);
     bool ctrl_active = zmk_keymap_layer_active(cfg->ctrl_layer);
+    uint32_t idle_ms = mona2_get_switcher_idle_ms();
+    if (idle_ms == 0) {
+        idle_ms = cfg->idle_reset_ms;
+    }
 
     if (cmd_active) {
         if (event->code == INPUT_REL_X) {
-            k_work_reschedule(&data->reset_work, K_MSEC(cfg->idle_reset_ms));
+            k_work_reschedule(&data->reset_work, K_MSEC(idle_ms));
         } else {
             event->value = 0;
         }
     } else if (ctrl_active) {
         if (event->code == INPUT_REL_Y) {
-            k_work_reschedule(&data->reset_work, K_MSEC(cfg->idle_reset_ms));
+            k_work_reschedule(&data->reset_work, K_MSEC(idle_ms));
         } else {
             event->value = 0;
         }
     } else {
-        k_work_reschedule(&data->reset_work, K_MSEC(cfg->idle_reset_ms));
+        k_work_reschedule(&data->reset_work, K_MSEC(idle_ms));
     }
 
     return ZMK_INPUT_PROC_CONTINUE;

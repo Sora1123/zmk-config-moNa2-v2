@@ -8,6 +8,7 @@
 #include <drivers/input_processor.h>
 
 #include <stdlib.h>
+#include "mona2_live_tuning.h"
 
 LOG_MODULE_DECLARE(mona2_live_trackball, CONFIG_ZMK_LOG_LEVEL);
 
@@ -47,8 +48,12 @@ static int mona2_axis_lock_handle_event(const struct device *dev, struct input_e
 
     unsigned int key = irq_lock();
     int64_t now = k_uptime_get();
+    int64_t idle_ms = (int64_t)mona2_get_media_idle_ms();
+    if (idle_ms <= 0) {
+        idle_ms = cfg->idle_reset_ms;
+    }
 
-    if (event->value != 0 && data->has_motion && (now - data->last_motion_ms >= cfg->idle_reset_ms)) {
+    if (event->value != 0 && data->has_motion && (now - data->last_motion_ms >= idle_ms)) {
         data->locked = MONA2_AXIS_NONE;
         data->accum_x = 0;
         data->accum_y = 0;
