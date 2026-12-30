@@ -27,6 +27,9 @@ struct mona2_axis_lock_data {
     enum mona2_locked_axis locked;
     int32_t accum_x;
     int32_t accum_y;
+    int32_t frame_x;
+    int32_t frame_y;
+    int32_t cross_accum;
     int64_t last_motion_ms;
     bool has_motion;
 };
@@ -47,68 +50,103 @@ static int mona2_axis_lock_handle_event(const struct device *dev, struct input_e
     struct mona2_axis_lock_data *data = dev->data;
 
     unsigned int key = irq_lock();
-    int64_t now = k_uptime_get();
-    int64_t idle_ms = (int64_t)mona2_get_media_idle_ms();
-    if (idle_ms <= 0) {
-        idle_ms = cfg->idle_reset_ms;
+
+    if (event->code == INPUT_REL_X) {
+        data->frame_x += event->value;
+    } else {
+        data->frame_y += event->value;
     }
 
-    if (event->value != 0 && data->has_motion && (now - data->last_motion_ms >= idle_ms)) {
+    if (!event->sync) {
+        event->value = 0;
+        irq_unlock(key);
+        return ZMK_INPUT_PROC_CONTINUE;
+    }
+
+    int32_t fx = data->frame_x;
+    int32_t fy = data->frame_y;
+    data->frame_x = 0;
+    data->frame_y = 0;
+
+    if (fx == 0 && fy == 0) {
+        event->value = 0;
+        irq_unlock(key);
+        return ZMK_INPUT_PROC_CONTINUE;
+    }
+
+    int64_t now = k_uptime_get();
+    if (data->has_motion && (now - data->last_motion_ms >= cfg->idle_reset_ms)) {
         data->locked = MONA2_AXIS_NONE;
         data->accum_x = 0;
         data->accum_y = 0;
+        data->cross_accum = 0;
+    }
+    data->last_motion_ms = now;
+    data->has_motion = true;
+
+    int32_t switch_thresh = (int32_t)mona2_get_media_switch_threshold();
+    if (switch_thresh <= 0) {
+        switch_thresh = 14;
     }
 
     if (data->locked == MONA2_AXIS_NONE) {
-        if (event->value != 0) {
-            data->last_motion_ms = now;
-            data->has_motion = true;
+        data->accum_x += fx;
+        data->accum_y += fy;
+        int32_t ax = abs(data->accum_x);
+        int32_t ay = abs(data->accum_y);
 
-            if (event->code == INPUT_REL_X) {
-                data->accum_x += event->value;
-            } else {
-                data->accum_y += event->value;
-            }
-        }
-
-        if (!event->sync) {
+        if ((ax + ay) < cfg->lock_threshold) {
             event->value = 0;
+        } else if (ay >= ax) {
+            data->locked = MONA2_AXIS_Y;
+            event->code = INPUT_REL_Y;
+            event->value = data->accum_y;
+            data->accum_x = 0;
+            data->accum_y = 0;
+            data->cross_accum = 0;
         } else {
-            int32_t ax = abs(data->accum_x);
-            int32_t ay = abs(data->accum_y);
-            if ((ax + ay) < cfg->lock_threshold) {
-                event->value = 0;
-            } else if (ay >= ax) {
-                data->locked = MONA2_AXIS_Y;
-                event->code = INPUT_REL_Y;
-                event->value = data->accum_y;
-                data->accum_x = 0;
-                data->accum_y = 0;
-            } else {
-                data->locked = MONA2_AXIS_X;
-                event->code = INPUT_REL_X;
-                event->value = data->accum_x;
-                data->accum_x = 0;
-                data->accum_y = 0;
-            }
+            data->locked = MONA2_AXIS_X;
+            event->code = INPUT_REL_X;
+            event->value = data->accum_x;
+            data->accum_x = 0;
+            data->accum_y = 0;
+            data->cross_accum = 0;
         }
     } else if (data->locked == MONA2_AXIS_Y) {
-        if (event->code == INPUT_REL_Y) {
-            if (event->value != 0) {
-                data->last_motion_ms = now;
-                data->has_motion = true;
+        if (abs(fx) * 2 > abs(fy) * 3) {
+            data->cross_accum += fx;
+            if (abs(data->cross_accum) >= switch_thresh) {
+                data->locked = MONA2_AXIS_X;
+                event->code = INPUT_REL_X;
+                event->value = data->cross_accum;
+                data->cross_accum = 0;
+            } else {
+                event->value = 0;
             }
         } else {
-            event->value = 0;
+            if (abs(fy) >= abs(fx)) {
+                data->cross_accum = 0;
+            }
+            event->code = INPUT_REL_Y;
+            event->value = fy;
         }
     } else {
-        if (event->code == INPUT_REL_X) {
-            if (event->value != 0) {
-                data->last_motion_ms = now;
-                data->has_motion = true;
+        if (abs(fy) * 2 > abs(fx) * 3) {
+            data->cross_accum += fy;
+            if (abs(data->cross_accum) >= switch_thresh) {
+                data->locked = MONA2_AXIS_Y;
+                event->code = INPUT_REL_Y;
+                event->value = data->cross_accum;
+                data->cross_accum = 0;
+            } else {
+                event->value = 0;
             }
         } else {
-            event->value = 0;
+            if (abs(fx) >= abs(fy)) {
+                data->cross_accum = 0;
+            }
+            event->code = INPUT_REL_X;
+            event->value = fx;
         }
     }
 

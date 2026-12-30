@@ -13,36 +13,42 @@
 #include <zmk/keymap.h>
 
 #include <limits.h>
+#include <stdlib.h>
 #include "mona2_live_tuning.h"
 
 LOG_MODULE_DECLARE(mona2_live_trackball, CONFIG_ZMK_LOG_LEVEL);
 
+enum mona2_sw_dir {
+    MONA2_SW_DIR_NONE = 0,
+    MONA2_SW_DIR_RIGHT = 1,
+    MONA2_SW_DIR_LEFT = 2,
+    MONA2_SW_DIR_UP = 3,
+    MONA2_SW_DIR_DOWN = 4,
+};
+
 struct mona2_switcher_reset_config {
+    uint8_t base_layer;
+    uint8_t win_base_layer;
+    uint8_t win_mode_layer;
     uint8_t cmd_layer;
     uint8_t ctrl_layer;
-    uint32_t idle_reset_ms;
+    int32_t switch_threshold;
 };
 
 struct mona2_switcher_reset_data {
-    struct k_work_delayable reset_work;
+    struct k_work end_work;
+    struct k_work_delayable start_work;
     const struct device *dev;
+    int32_t frame_x;
+    int32_t frame_y;
+    int32_t cross_accum;
+    int64_t guard_until_ms;
+    uint8_t pending_dir;
 };
 
-static void mona2_switcher_reset_work_handler(struct k_work *work) {
-    struct k_work_delayable *dwork = k_work_delayable_from_work(work);
-    struct mona2_switcher_reset_data *data =
-        CONTAINER_OF(dwork, struct mona2_switcher_reset_data, reset_work);
-    const struct mona2_switcher_reset_config *cfg = data->dev->config;
-
-    bool cmd_active = zmk_keymap_layer_active(cfg->cmd_layer);
-    bool ctrl_active = zmk_keymap_layer_active(cfg->ctrl_layer);
-    if (!cmd_active && !ctrl_active) {
-        return;
-    }
-
-#if DT_NODE_EXISTS(DT_NODELABEL(end_switcher))
+static void mona2_invoke_node(const char *dev_name) {
     struct zmk_behavior_binding binding = {
-        .behavior_dev = DEVICE_DT_NAME(DT_NODELABEL(end_switcher)),
+        .behavior_dev = dev_name,
         .param1 = 0,
         .param2 = 0,
     };
@@ -55,14 +61,86 @@ static void mona2_switcher_reset_work_handler(struct k_work *work) {
     };
     zmk_behavior_queue_add(&event, binding, true, 0);
     zmk_behavior_queue_add(&event, binding, false, 0);
+}
+
+static void mona2_end_work_handler(struct k_work *work) {
+    struct mona2_switcher_reset_data *data =
+        CONTAINER_OF(work, struct mona2_switcher_reset_data, end_work);
+    const struct mona2_switcher_reset_config *cfg = data->dev->config;
+
+#if DT_NODE_EXISTS(DT_NODELABEL(end_switcher))
+    mona2_invoke_node(DEVICE_DT_NAME(DT_NODELABEL(end_switcher)));
 #else
-    if (cmd_active) {
+    if (zmk_keymap_layer_active(cfg->cmd_layer)) {
         zmk_keymap_layer_deactivate(cfg->cmd_layer);
     }
-    if (ctrl_active) {
+    if (zmk_keymap_layer_active(cfg->ctrl_layer)) {
         zmk_keymap_layer_deactivate(cfg->ctrl_layer);
     }
 #endif
+    ARG_UNUSED(cfg);
+    k_work_reschedule(&data->start_work, K_MSEC(70));
+}
+
+static void mona2_start_work_handler(struct k_work *work) {
+    struct k_work_delayable *dwork = k_work_delayable_from_work(work);
+    struct mona2_switcher_reset_data *data =
+        CONTAINER_OF(dwork, struct mona2_switcher_reset_data, start_work);
+    const struct mona2_switcher_reset_config *cfg = data->dev->config;
+
+    unsigned int key = irq_lock();
+    uint8_t dir = data->pending_dir;
+    data->pending_dir = MONA2_SW_DIR_NONE;
+    irq_unlock(key);
+
+    if (dir == MONA2_SW_DIR_NONE) {
+        return;
+    }
+
+    bool base_active = zmk_keymap_layer_active(cfg->base_layer) ||
+                       zmk_keymap_layer_active(cfg->win_base_layer);
+    if (!base_active) {
+        return;
+    }
+
+    bool win_mode = zmk_keymap_layer_active(cfg->win_mode_layer);
+
+    switch (dir) {
+    case MONA2_SW_DIR_UP:
+#if DT_NODE_EXISTS(DT_NODELABEL(start_ctrl_tab_prev))
+        mona2_invoke_node(DEVICE_DT_NAME(DT_NODELABEL(start_ctrl_tab_prev)));
+#endif
+        break;
+    case MONA2_SW_DIR_DOWN:
+#if DT_NODE_EXISTS(DT_NODELABEL(start_ctrl_tab_next))
+        mona2_invoke_node(DEVICE_DT_NAME(DT_NODELABEL(start_ctrl_tab_next)));
+#endif
+        break;
+    case MONA2_SW_DIR_RIGHT:
+        if (win_mode) {
+#if DT_NODE_EXISTS(DT_NODELABEL(start_alt_tab_next))
+            mona2_invoke_node(DEVICE_DT_NAME(DT_NODELABEL(start_alt_tab_next)));
+#endif
+        } else {
+#if DT_NODE_EXISTS(DT_NODELABEL(start_cmd_tab_next))
+            mona2_invoke_node(DEVICE_DT_NAME(DT_NODELABEL(start_cmd_tab_next)));
+#endif
+        }
+        break;
+    case MONA2_SW_DIR_LEFT:
+        if (win_mode) {
+#if DT_NODE_EXISTS(DT_NODELABEL(start_alt_tab_prev))
+            mona2_invoke_node(DEVICE_DT_NAME(DT_NODELABEL(start_alt_tab_prev)));
+#endif
+        } else {
+#if DT_NODE_EXISTS(DT_NODELABEL(start_cmd_tab_prev))
+            mona2_invoke_node(DEVICE_DT_NAME(DT_NODELABEL(start_cmd_tab_prev)));
+#endif
+        }
+        break;
+    default:
+        break;
+    }
 }
 
 static int mona2_switcher_reset_handle_event(const struct device *dev, struct input_event *event,
@@ -73,8 +151,7 @@ static int mona2_switcher_reset_handle_event(const struct device *dev, struct in
     ARG_UNUSED(state);
 
     if (event->type != INPUT_EV_REL ||
-        (event->code != INPUT_REL_X && event->code != INPUT_REL_Y) ||
-        event->value == 0) {
+        (event->code != INPUT_REL_X && event->code != INPUT_REL_Y)) {
         return ZMK_INPUT_PROC_CONTINUE;
     }
 
@@ -83,34 +160,105 @@ static int mona2_switcher_reset_handle_event(const struct device *dev, struct in
 
     bool cmd_active = zmk_keymap_layer_active(cfg->cmd_layer);
     bool ctrl_active = zmk_keymap_layer_active(cfg->ctrl_layer);
-    uint32_t idle_ms = mona2_get_switcher_idle_ms();
-    if (idle_ms == 0) {
-        idle_ms = cfg->idle_reset_ms;
+    bool submit_switch = false;
+
+    unsigned int key = irq_lock();
+    int64_t now = k_uptime_get();
+
+    if (now < data->guard_until_ms) {
+        data->frame_x = 0;
+        data->frame_y = 0;
+        data->cross_accum = 0;
+        event->value = 0;
+        irq_unlock(key);
+        return ZMK_INPUT_PROC_CONTINUE;
+    }
+
+    if (!cmd_active && !ctrl_active) {
+        data->frame_x = 0;
+        data->frame_y = 0;
+        data->cross_accum = 0;
+        irq_unlock(key);
+        return ZMK_INPUT_PROC_CONTINUE;
+    }
+
+    if (event->code == INPUT_REL_X) {
+        data->frame_x += event->value;
+    } else {
+        data->frame_y += event->value;
+    }
+
+    if (!event->sync) {
+        event->value = 0;
+        irq_unlock(key);
+        return ZMK_INPUT_PROC_CONTINUE;
+    }
+
+    int32_t fx = data->frame_x;
+    int32_t fy = data->frame_y;
+    data->frame_x = 0;
+    data->frame_y = 0;
+
+    if (fx == 0 && fy == 0) {
+        event->value = 0;
+        irq_unlock(key);
+        return ZMK_INPUT_PROC_CONTINUE;
+    }
+
+    int32_t sw_thresh = (int32_t)mona2_get_switcher_switch_threshold();
+    if (sw_thresh <= 0) {
+        sw_thresh = cfg->switch_threshold;
     }
 
     if (cmd_active) {
-        if (event->code == INPUT_REL_X) {
-            k_work_reschedule(&data->reset_work, K_MSEC(idle_ms));
-        } else {
+        if (abs(fy) * 2 > abs(fx) * 3) {
+            data->cross_accum += fy;
             event->value = 0;
-        }
-    } else if (ctrl_active) {
-        if (event->code == INPUT_REL_Y) {
-            k_work_reschedule(&data->reset_work, K_MSEC(idle_ms));
+            if (abs(data->cross_accum) >= sw_thresh) {
+                data->pending_dir = (data->cross_accum < 0) ? MONA2_SW_DIR_UP : MONA2_SW_DIR_DOWN;
+                data->cross_accum = 0;
+                data->guard_until_ms = now + 280;
+                submit_switch = true;
+            }
         } else {
-            event->value = 0;
+            if (abs(fx) >= abs(fy)) {
+                data->cross_accum = 0;
+            }
+            event->code = INPUT_REL_X;
+            event->value = fx;
         }
     } else {
-        k_work_reschedule(&data->reset_work, K_MSEC(idle_ms));
+        if (abs(fx) * 2 > abs(fy) * 3) {
+            data->cross_accum += fx;
+            event->value = 0;
+            if (abs(data->cross_accum) >= sw_thresh) {
+                data->pending_dir = (data->cross_accum > 0) ? MONA2_SW_DIR_RIGHT : MONA2_SW_DIR_LEFT;
+                data->cross_accum = 0;
+                data->guard_until_ms = now + 280;
+                submit_switch = true;
+            }
+        } else {
+            if (abs(fy) >= abs(fx)) {
+                data->cross_accum = 0;
+            }
+            event->code = INPUT_REL_Y;
+            event->value = fy;
+        }
     }
 
+    irq_unlock(key);
+
+    if (submit_switch) {
+        k_work_submit(&data->end_work);
+    }
     return ZMK_INPUT_PROC_CONTINUE;
 }
 
 static int mona2_switcher_reset_init(const struct device *dev) {
     struct mona2_switcher_reset_data *data = dev->data;
     data->dev = dev;
-    k_work_init_delayable(&data->reset_work, mona2_switcher_reset_work_handler);
+    k_work_init(&data->end_work, mona2_end_work_handler);
+    k_work_init_delayable(&data->start_work, mona2_start_work_handler);
     return 0;
 }
 
@@ -121,9 +269,12 @@ static const struct zmk_input_processor_driver_api mona2_switcher_reset_api = {
 #define MONA2_SWITCHER_RESET_INST(n)                                                                \
     static struct mona2_switcher_reset_data mona2_switcher_reset_data_##n;                          \
     static const struct mona2_switcher_reset_config mona2_switcher_reset_cfg_##n = {                \
+        .base_layer = DT_INST_PROP_OR(n, base_layer, 24),                                           \
+        .win_base_layer = DT_INST_PROP_OR(n, win_base_layer, 27),                                   \
+        .win_mode_layer = DT_INST_PROP_OR(n, win_mode_layer, 10),                                   \
         .cmd_layer = DT_INST_PROP_OR(n, cmd_layer, 25),                                             \
         .ctrl_layer = DT_INST_PROP_OR(n, ctrl_layer, 26),                                           \
-        .idle_reset_ms = DT_INST_PROP_OR(n, idle_reset_ms, 400),                                    \
+        .switch_threshold = DT_INST_PROP_OR(n, switch_threshold, 18),                               \
     };                                                                                              \
     DEVICE_DT_INST_DEFINE(n, mona2_switcher_reset_init, NULL, &mona2_switcher_reset_data_##n,      \
                           &mona2_switcher_reset_cfg_##n, POST_KERNEL,                               \

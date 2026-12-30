@@ -8,12 +8,24 @@ properties:
   "#input-processor-cells":
     type: int
     const: 0
+  base-layer:
+    type: int
+    default: 24
+  win-base-layer:
+    type: int
+    default: 27
+  win-mode-layer:
+    type: int
+    default: 10
   cmd-layer:
     type: int
     default: 25
   ctrl-layer:
     type: int
     default: 26
+  switch-threshold:
+    type: int
+    default: 18
   idle-reset-ms:
     type: int
     default: 400
