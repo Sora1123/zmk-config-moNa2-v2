@@ -14,3 +14,5 @@ properties:
   idle-reset-ms:
     type: int
     default: 220
+  track-remainders:
+    type: boolean
