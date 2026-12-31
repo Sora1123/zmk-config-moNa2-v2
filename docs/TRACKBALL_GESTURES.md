@@ -113,8 +113,6 @@ Keyboard > Keyboard Shortcuts > Mission Control.
 | J | Left click |
 | K | Middle click |
 | L | Right click |
-| M | Mouse Button 4 (often Back) |
-| . | Mouse Button 5 (often Forward) |
 | D | macOS Dictionary / Look Up; Windows: ordinary D |
 
 Hover over or select a word before pressing D. In automatic mouse mode,
