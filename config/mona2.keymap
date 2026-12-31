@@ -397,7 +397,7 @@
         layer_3 {
             bindings = <
 &kp PAGE_UP  &trans              &kp LG(UP_ARROW)    &trans               &kp PAGE_DOWN                                     &trans  &trans    &kp UP_ARROW  &trans           &trans
-&kp HOME     &kp LG(LEFT_ARROW)  &kp LG(DOWN_ARROW)  &kp LG(RIGHT_ARROW)  &kp END                  &kp LG(LS(N4))  &trans  &kp LEFT  &kp DOWN      &kp RIGHT_ARROW  &trans
+&kp HOME     &kp LG(LEFT_ARROW)  &kp LG(DOWN_ARROW)  &kp LG(RIGHT_ARROW)  &kp END                  &kp LG(LS(N4))  &kp HOME  &kp LEFT  &kp DOWN      &kp RIGHT_ARROW  &kp END
 &trans       &trans              &trans              &trans               &trans         &trans    &kp LG(LS(N3))  &trans  &trans    &trans        &trans           &trans
 &trans       &trans              &trans              &trans               &trans         &trans    &kp DEL         &trans                                           &trans
             >;
